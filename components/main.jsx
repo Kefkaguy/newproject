@@ -291,16 +291,6 @@ export default function GoldCare() {
             </div>
           </motion.div>
 
-          {/* stats */}
-          <motion.div className="stat-row" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.7 }}
-            style={{ marginTop: 72, paddingTop: 32, borderTop: `1px solid ${T.border}`, display: "flex", gap: 56, flexWrap: "wrap" }}>
-            {[["3","Providers"],["21+","Services"],["Medicare","Accepted"],["PPO","Plans Accepted"]].map(([n,l]) => (
-              <div key={l}>
-                <div className="disp" style={{ fontSize: 34, color: T.ink, letterSpacing: "-0.02em" }}>{n}</div>
-                <div style={{ fontSize: 10, letterSpacing: "0.17em", textTransform: "uppercase", color: T.inkMuted, marginTop: 4 }}>{l}</div>
-              </div>
-            ))}
-          </motion.div>
         </motion.div>
       </section>
 
