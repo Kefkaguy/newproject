@@ -1,18 +1,18 @@
 "use client";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
 
 // ─── THEMES ───────────────────────────────────────────────────────────────────
 const THEMES = {
   light: {
-    bg:        "#F5EDD6",   // warm beige
-    bgAlt:     "#EDE3C8",   // slightly deeper beige
-    bgCard:    "#FAF5E9",   // near-white card
-    bgInvert:  "#1C1812",   // dark section bg
-    surface:   "#FFFCF4",   // brightest surface
+    bg:        "#F5EDD6",
+    bgAlt:     "#EDE3C8",
+    bgCard:    "#FAF5E9",
+    bgInvert:  "#1C1812",
+    surface:   "#FFFCF4",
     border:    "#D9CDB0",
     borderSub: "#E8DFC8",
-    ink:       "#1C1812",   // near-black text
+    ink:       "#1C1812",
     inkMid:    "#4A3F2C",
     inkMuted:  "#8A7A5E",
     gold:      "#A87C20",
@@ -71,7 +71,14 @@ const PROVIDERS = [
   { code: "03", init: "MK", name: "Mary\nKavukchyan, FNP-C",     role: "Family Nurse Practitioner", bio: "Adult and geriatric care, chronic condition support, and thorough patient education." },
 ];
 
-// ─── MOON / SUN ICONS ─────────────────────────────────────────────────────────
+const TSHAPE_FEATURES = [
+  { icon: "◈", label: "Body Contouring",     desc: "Sculpts & reduces localized fat" },
+  { icon: "◎", label: "Cellulite Reduction", desc: "Smoother texture, improved tone" },
+  { icon: "◉", label: "Lymphatic Drainage",  desc: "Encourages flow, reduces swelling" },
+  { icon: "⬡", label: "Skin Tightening",     desc: "Improved elasticity, non-invasive" },
+];
+
+// ─── ICONS ────────────────────────────────────────────────────────────────────
 function SunIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -103,7 +110,6 @@ export default function GoldCare() {
   const titleOp = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
 
   const nav = ["About", "Services", "Providers", "Patients", "Contact"];
-
   const toggleTheme = () => setTheme(t => t === "light" ? "dark" : "light");
 
   return (
@@ -134,15 +140,15 @@ export default function GoldCare() {
           .srv-tabs{flex-direction:row!important;overflow-x:auto!important;gap:0!important;border-right:none!important;padding-bottom:2px!important}
           .srv-tab-item{white-space:nowrap!important;padding:12px 18px!important}
           .stat-row{gap:28px!important}
-          .tshape-grid{grid-template-columns:1fr 1fr!important}
           .footer-row{flex-direction:column!important;gap:16px!important;align-items:flex-start!important}
           .about-grid{grid-template-columns:1fr!important}
           .contact-grid{grid-template-columns:1fr!important}
           .patients-grid{grid-template-columns:1fr!important}
+          .hero-cols{grid-template-columns:1fr!important;gap:40px!important}
+          .tshape-strip{grid-template-columns:1fr 1fr!important}
         }
         @media(max-width:520px){
           .prov-grid{grid-template-columns:1fr!important}
-          .tshape-grid{grid-template-columns:1fr!important}
           .stat-row{flex-direction:column!important;gap:20px!important}
           .hero-btns{flex-direction:column!important}
           .hero-btns a{text-align:center!important}
@@ -176,7 +182,6 @@ export default function GoldCare() {
 
           {/* right actions */}
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            {/* theme toggle */}
             <motion.button onClick={toggleTheme} whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.94 }}
               animate={{ background: T.bgAlt, color: T.inkMid, borderColor: T.border }}
               transition={{ duration: 0.35 }}
@@ -197,7 +202,6 @@ export default function GoldCare() {
               (818) 332-2233
             </motion.a>
 
-            {/* hamburger */}
             <button className="nav-mob" onClick={() => setNavOpen(v => !v)}
               style={{ background: "none", border: `1px solid ${T.border}`, borderRadius: 8, padding: "9px 12px", cursor: "pointer", flexDirection: "column", gap: 5, alignItems: "center" }}>
               <span style={{ display: "block", width: 20, height: 1.5, background: T.ink, borderRadius: 2 }} />
@@ -221,78 +225,169 @@ export default function GoldCare() {
       </motion.nav>
 
       {/* ── HERO ────────────────────────────────────────── */}
-      <section ref={heroRef} style={{ minHeight: "100svh", position: "relative", display: "flex", alignItems: "center", overflow: "hidden", paddingTop: 66 }}>
+<section ref={heroRef} style={{ minHeight: "100svh", position: "relative", display: "flex", alignItems: "center", overflow: "hidden", paddingTop: 66 }}>
 
-        {/* warm ambient blobs */}
-        <motion.div animate={{ opacity: theme === "light" ? 1 : 0.3 }} transition={{ duration: 0.5 }}
-          style={{ position: "absolute", inset: 0, pointerEvents: "none",
-            background: `radial-gradient(ellipse 70% 60% at 65% 40%, ${T.goldPale}, transparent 65%), radial-gradient(ellipse 40% 50% at 5% 85%, ${T.goldPale}88, transparent)` }} />
+  {/* warm ambient blobs */}
+  <motion.div animate={{ opacity: theme === "light" ? 1 : 0.3 }} transition={{ duration: 0.5 }}
+    style={{ position: "absolute", inset: 0, pointerEvents: "none",
+      background: `radial-gradient(ellipse 70% 60% at 65% 40%, ${T.goldPale}, transparent 65%), radial-gradient(ellipse 40% 50% at 5% 85%, ${T.goldPale}88, transparent)` }} />
 
-        {/* big ghost text */}
-        <div className="disp" style={{ position: "absolute", right: "-4%", top: "50%", transform: "translateY(-50%)",
-          fontSize: "clamp(100px,18vw,240px)", color: T.ink, opacity: 0.03, userSelect: "none", pointerEvents: "none", whiteSpace: "nowrap" }}>
-          GOLDCARE
-        </div>
+  {/* big ghost text */}
+  <div className="disp" style={{ position: "absolute", right: "-4%", top: "50%", transform: "translateY(-50%)",
+    fontSize: "clamp(100px,18vw,240px)", color: T.ink, opacity: 0.03, userSelect: "none", pointerEvents: "none", whiteSpace: "nowrap", letterSpacing: "-0.04em" }}>
+    GOLDCARE
+  </div>
 
-        {/* decorative lines top-right */}
-        <div style={{ position: "absolute", top: 110, right: 44, display: "flex", flexDirection: "column", gap: 5, alignItems: "flex-end" }}>
-          {[72, 44, 22].map((w, i) => (
-            <motion.div key={i} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }}
-              transition={{ delay: 1.3 + i * 0.1, duration: 0.5, ease: "easeOut" }}
-              style={{ height: 1, width: w, background: T.gold, opacity: [1, 0.5, 0.25][i], transformOrigin: "right" }} />
-          ))}
-        </div>
+  {/* decorative lines top-right */}
+  <div style={{ position: "absolute", top: 110, right: 44, display: "flex", flexDirection: "column", gap: 6, alignItems: "flex-end" }}>
+    {[56, 32, 14].map((w, i) => (
+      <motion.div key={i} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }}
+        transition={{ delay: 1.3 + i * 0.1, duration: 0.5, ease: "easeOut" }}
+        style={{ height: 1, width: w, background: T.gold, opacity: [1, 0.45, 0.2][i], transformOrigin: "right" }} />
+    ))}
+  </div>
 
-        {/* location tag */}
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8 }}
-          style={{ position: "absolute", bottom: 40, left: 44, display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ width: 1, height: 36, background: T.gold }} />
-          <span style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.inkMuted }}>Glendale, CA · Adults & Seniors</span>
+  {/* location tag */}
+  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8 }}
+    style={{ position: "absolute", bottom: 40, left: 44, display: "flex", alignItems: "center", gap: 12 }}>
+    <div style={{ width: 1, height: 32, background: `linear-gradient(to bottom, transparent, ${T.gold}, transparent)` }} />
+    <span style={{ fontSize: 9, letterSpacing: "0.26em", textTransform: "uppercase", color: T.inkMuted }}>Glendale, CA · Adults & Seniors</span>
+  </motion.div>
+
+  <motion.div style={{ y: titleY, opacity: titleOp, position: "relative", zIndex: 2, maxWidth: 1360, width: "100%", padding: "80px 44px 60px", margin: "0 auto" }}>
+
+    {/* ── TWO-COLUMN HERO LAYOUT ──────────────────── */}
+    <div className="hero-cols" style={{ display: "grid", gridTemplateColumns: "1fr 400px", gap: "60px 0", alignItems: "center" }}>
+
+      {/* LEFT — headline + copy + buttons */}
+      <div style={{ paddingRight: 64 }}>
+        <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, duration: 0.6 }}
+          style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 32 }}>
+          <div style={{ height: 1, width: 28, background: T.gold }} />
+          <span style={{ fontSize: 9, letterSpacing: "0.28em", textTransform: "uppercase", color: T.gold, fontWeight: 600 }}>Comprehensive Primary Care</span>
         </motion.div>
 
-        <motion.div style={{ y: titleY, opacity: titleOp, position: "relative", zIndex: 2, maxWidth: 1360, width: "100%", padding: "80px 44px 60px", margin: "0 auto" }}>
+        {["Exceptional", "Care,", "Every Visit."].map((line, i) => (
+          <div key={line} style={{ overflow: "hidden" }}>
+            <motion.div className="disp hero-title"
+              initial={{ y: "105%" }} animate={{ y: 0 }}
+              transition={{ delay: 0.5 + i * 0.12, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              style={{
+                fontSize: "clamp(52px,7.5vw,114px)", lineHeight: i === 2 ? 1.1 : 1.0,
+                letterSpacing: "-0.03em",
+                color: i === 1 ? T.gold : T.ink,
+                fontStyle: i === 1 ? "italic" : "normal",
+                marginBottom: i === 2 ? 0 : 2,
+              }}>
+              {line}
+            </motion.div>
+          </div>
+        ))}
 
-          <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, duration: 0.6 }}
-            style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 28 }}>
-            <div style={{ height: 1, width: 32, background: T.gold }} />
-            <span style={{ fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: T.gold, fontWeight: 500 }}>Comprehensive Primary Care</span>
-          </motion.div>
-
-          {/* headline — line by line wipe */}
-          {["Exceptional", "Care,", "Every Visit."].map((line, i) => (
-            <div key={line} style={{ overflow: "hidden" }}>
-              <motion.div className="disp hero-title"
-                initial={{ y: "105%" }} animate={{ y: 0 }}
-                transition={{ delay: 0.5 + i * 0.12, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                style={{ fontSize: "clamp(58px,8.5vw,124px)", lineHeight: 1.02, letterSpacing: "-0.02em",
-                  color: i === 1 ? T.gold : T.ink, fontStyle: i === 1 ? "italic" : "normal" }}>
-                {line}
-              </motion.div>
-            </div>
-          ))}
-
-          {/* sub row */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 0.7 }}
-            style={{ marginTop: 44, display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: 28 }}>
-            <p style={{ fontSize: 16, lineHeight: 1.85, color: T.inkMuted, maxWidth: 430, fontWeight: 300 }}>
-              Gold Care Golden State Medical provides primary care rooted in prevention, personalized wellness, and long-term patient relationships.
-            </p>
-            <div className="hero-btns" style={{ display: "flex", gap: 12, flexShrink: 0 }}>
-              <motion.a href="#contact" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
-                style={{ background: T.ink, color: T.bgCard, padding: "14px 34px", borderRadius: 50, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700 }}>
-                Book Visit
-              </motion.a>
-              <motion.a href="#services"
-                style={{ border: `1px solid ${T.border}`, color: T.inkMid, padding: "14px 34px", borderRadius: 50, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 500, transition: "border-color .2s, color .2s" }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor = T.gold; e.currentTarget.style.color = T.gold; }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = T.border; e.currentTarget.style.color = T.inkMid; }}>
-                Our Services ↓
-              </motion.a>
-            </div>
-          </motion.div>
-
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 0.7 }}
+          style={{ marginTop: 40 }}>
+          <p style={{ fontSize: 14, lineHeight: 1.9, color: T.inkMuted, maxWidth: 420, fontWeight: 300, marginBottom: 36, letterSpacing: "0.01em" }}>
+            Gold Care Golden State Medical provides primary care rooted in prevention, personalized wellness, and long-term patient relationships.
+          </p>
+          <div className="hero-btns" style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+            <motion.a href="#contact" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
+              style={{ background: T.ink, color: T.bgCard, padding: "15px 38px", borderRadius: 50, fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none" }}>
+              Book Visit
+            </motion.a>
+            <motion.a href="#services" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
+              style={{ border: `1px solid ${T.border}`, color: T.inkMid, padding: "15px 38px", borderRadius: 50, fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 500, transition: "border-color .2s, color .2s", textDecoration: "none" }}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = T.gold; e.currentTarget.style.color = T.gold; }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = T.border; e.currentTarget.style.color = T.inkMid; }}>
+              Our Services ↓
+            </motion.a>
+          </div>
         </motion.div>
-      </section>
+      </div>
+
+      {/* vertical divider */}
+      <motion.div initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: 1.0, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        style={{ position: "absolute", left: "calc((100% - 400px) / 1 - 0px)", height: "55%", width: 1,
+          background: `linear-gradient(to bottom, transparent, ${T.border} 20%, ${T.border} 80%, transparent)`,
+          transformOrigin: "top", alignSelf: "center", display: "none" }} />
+
+      {/* RIGHT — T-Shape panel */}
+      <motion.div initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 1.1, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+        style={{ paddingLeft: 0 }}>
+
+        {/* panel header */}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
+          <motion.div animate={{ background: T.goldPale, borderColor: T.gold }}
+            style={{ border: "1px solid", borderRadius: 50, padding: "5px 13px", display: "flex", alignItems: "center", gap: 7 }}>
+            <span style={{ width: 4, height: 4, borderRadius: "50%", background: T.gold, display: "inline-block" }} />
+            <span style={{ fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: T.gold, fontWeight: 600 }}>T‑Shape 2</span>
+          </motion.div>
+          <motion.a href="/t-shape"
+            style={{ fontSize: 9, letterSpacing: "0.2em", textTransform: "uppercase", color: T.gold, fontWeight: 600, textDecoration: "none", opacity: 0.8, transition: "opacity .2s" }}
+            onMouseEnter={e => e.currentTarget.style.opacity = "1"}
+            onMouseLeave={e => e.currentTarget.style.opacity = "0.8"}>
+            Full Details →
+          </motion.a>
+        </div>
+
+        {/* card */}
+        <motion.div animate={{ borderColor: T.border, background: T.bgCard }}
+          style={{
+            border: "1px solid", borderRadius: 24, overflow: "hidden",
+            boxShadow: `0 1px 2px rgba(0,0,0,0.04), 0 8px 32px rgba(0,0,0,0.06)`,
+          }}>
+
+          {/* top banner */}
+          <motion.a href="/t-shape" animate={{ background: T.goldPale }}
+            onMouseEnter={e => { e.currentTarget.style.background = T.gold; e.currentTarget.querySelector(".ts-headline").style.color = "#fff"; e.currentTarget.querySelector(".ts-sub").style.color = "rgba(255,255,255,0.65)"; }}
+            onMouseLeave={e => { e.currentTarget.style.background = T.goldPale; e.currentTarget.querySelector(".ts-headline").style.color = T.ink; e.currentTarget.querySelector(".ts-sub").style.color = T.inkMuted; }}
+            style={{ display: "block", padding: "24px 26px 22px", borderBottom: `1px solid ${T.border}`, textDecoration: "none", transition: "background .2s" }}>
+            <div className="ts-headline disp" style={{ fontSize: 19, fontWeight: 400, color: T.ink, lineHeight: 1.25, marginBottom: 6, letterSpacing: "-0.01em", transition: "color .2s" }}>
+              Body Contouring &amp; <em style={{ color: T.gold }}>Lymphatic Therapy</em>
+            </div>
+            <div className="ts-sub" style={{ fontSize: 10, color: T.inkMuted, letterSpacing: "0.1em", textTransform: "uppercase", transition: "color .2s" }}>
+              FDA Approved · Non-Invasive · No Surgery
+            </div>
+          </motion.a>
+
+          {/* feature rows */}
+          {TSHAPE_FEATURES.map((f, i) => (
+            <motion.a key={f.label} href="/t-shape"
+              whileHover={{ background: T.goldPale }}
+              animate={{ background: "transparent" }}
+              transition={{ duration: 0.15 }}
+              style={{
+                display: "flex", alignItems: "center", gap: 14, padding: "15px 22px",
+                borderBottom: i < TSHAPE_FEATURES.length - 1 ? `1px solid ${T.borderSub}` : "none",
+                textDecoration: "none",
+              }}>
+              <div style={{ width: 34, height: 34, borderRadius: 10, background: T.goldPale, display: "grid", placeItems: "center", flexShrink: 0, fontSize: 14, color: T.gold }}>
+                {f.icon}
+              </div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 12, fontWeight: 600, color: T.ink, lineHeight: 1.35 }}>{f.label}</div>
+                <div style={{ fontSize: 11, color: T.inkMuted, marginTop: 2, lineHeight: 1.4 }}>{f.desc}</div>
+              </div>
+              <div style={{ fontSize: 16, color: T.gold, opacity: 0.35, fontWeight: 300 }}>›</div>
+            </motion.a>
+          ))}
+        </motion.div>
+
+        {/* micro caption */}
+        <div style={{ marginTop: 14, display: "flex", alignItems: "center", gap: 10 }}>
+          <div style={{ height: 1, flex: 1, background: T.borderSub }} />
+          <span style={{ fontSize: 8.5, letterSpacing: "0.2em", textTransform: "uppercase", color: T.inkMuted, whiteSpace: "nowrap", opacity: 0.7 }}>Advanced · Non-Invasive</span>
+          <div style={{ height: 1, flex: 1, background: T.borderSub }} />
+        </div>
+
+      </motion.div>
+      {/* ── END RIGHT PANEL ─────────────────────────── */}
+
+    </div>
+    {/* ── END TWO-COLUMN ──────────────────────────── */}
+
+  </motion.div>
+</section>
 
       {/* ── ABOUT ───────────────────────────────────────── */}
       <section id="about">
@@ -300,7 +395,6 @@ export default function GoldCare() {
           style={{ borderTop: `1px solid ${T.border}`, borderBottom: `1px solid ${T.border}` }}>
           <div className="pad" style={{ padding: "120px 44px", maxWidth: 1360, margin: "0 auto" }}>
             <div className="about-grid" style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: 0 }}>
-              {/* side label */}
               <In x={-16} y={0} d={0.05}>
                 <div style={{ paddingTop: 6, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8 }}>
                   <div style={{ width: 1, height: 44, background: T.gold }} />
@@ -363,11 +457,8 @@ export default function GoldCare() {
               </div>
             </In>
 
-            {/* tabbed panel */}
             <motion.div animate={{ borderColor: T.border }} transition={{ duration: 0.4 }}
               className="srv-row" style={{ display: "flex", border: `1px solid`, borderRadius: 20, overflow: "hidden" }}>
-
-              {/* tabs */}
               <div className="srv-tabs" style={{ display: "flex", flexDirection: "column", flexShrink: 0, minWidth: 176 }}>
                 {SERVICES.map((s, i) => (
                   <motion.button key={s.cat} onClick={() => setActiveService(i)}
@@ -384,7 +475,6 @@ export default function GoldCare() {
                 ))}
               </div>
 
-              {/* items */}
               <AnimatePresence mode="wait">
                 <motion.div key={activeService}
                   initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -14 }}
@@ -429,9 +519,7 @@ export default function GoldCare() {
                 <In key={p.code} d={i * 0.12}>
                   <motion.div whileHover={{ y: -5, boxShadow: `0 20px 50px ${T.gold}20` }} transition={{ duration: 0.3 }}
                     animate={{ background: T.bgCard, borderColor: T.border }} style={{ border: `1px solid`, borderRadius: 22, padding: "40px 32px", position: "relative", overflow: "hidden", height: "100%", display: "flex", flexDirection: "column" }}>
-                    {/* watermark */}
                     <div className="disp" style={{ position: "absolute", right: -8, top: -12, fontSize: 88, color: T.ink, opacity: 0.04, userSelect: "none" }}>{p.code}</div>
-                    {/* avatar */}
                     <div style={{ width: 52, height: 52, borderRadius: 14, background: `linear-gradient(135deg, ${T.gold}, ${T.goldHov})`, display: "grid", placeItems: "center", fontWeight: 700, fontSize: 16, color: "#fff", marginBottom: 22 }}>
                       {p.init}
                     </div>
@@ -442,53 +530,6 @@ export default function GoldCare() {
                   </motion.div>
                 </In>
               ))}
-            </div>
-          </div>
-        </motion.div>
-      </section>
-
-      {/* ── T-SHAPE ─────────────────────────────────────── */}
-      <section id="t-shape">
-        <motion.div animate={{ background: T.bg }} transition={{ duration: 0.4 }}
-          style={{ position: "relative", overflow: "hidden" }}>
-          <div style={{ position: "absolute", right: "-18%", top: "50%", transform: "translateY(-50%)", width: "52vw", maxWidth: 640, height: "52vw", maxHeight: 640, borderRadius: "50%", border: `1px solid ${T.gold}28`, pointerEvents: "none" }} />
-          <div style={{ position: "absolute", right: "-10%", top: "50%", transform: "translateY(-50%)", width: "38vw", maxWidth: 480, height: "38vw", maxHeight: 480, borderRadius: "50%", border: `1px solid ${T.gold}15`, pointerEvents: "none" }} />
-
-          <div className="pad" style={{ padding: "120px 44px", maxWidth: 1360, margin: "0 auto" }}>
-            <div className="two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }}>
-              <In>
-                <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
-                  <div style={{ height: 1, width: 28, background: T.gold }} />
-                  <span style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.gold, fontWeight: 500 }}>Body Contouring</span>
-                </div>
-                <h2 className="disp" style={{ fontSize: "clamp(34px,4vw,54px)", fontWeight: 400, lineHeight: 1.12, color: T.ink }}>
-                  T‑Shape Contouring &amp; <em style={{ color: T.gold }}>Lymphatic Therapy</em>
-                </h2>
-                <p style={{ marginTop: 22, fontSize: 15, lineHeight: 1.9, color: T.inkMuted, maxWidth: 440, fontWeight: 300 }}>
-                  Advanced non-invasive technology for body contouring, cellulite reduction, lymphatic drainage, and skin tightening — improving circulation and supporting your body goals without surgery.
-                </p>
-                <motion.a href="#contact" whileHover={{ scale: 1.04 }}
-                  animate={{ background: T.ink, color: T.bgCard }}
-                  style={{ display: "inline-flex", marginTop: 32, padding: "13px 30px", borderRadius: 50, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700 }}>
-                  Learn More
-                </motion.a>
-              </In>
-
-              <div className="tshape-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
-                {[["Body Contouring","Reduces localized fat, sculpts shape."],["Cellulite Reduction","Smoother texture, improved tone."],["Lymphatic Drainage","Encourages flow, reduces swelling."],["Skin Tightening","Improved elasticity, non-invasive."]].map(([t, d], i) => (
-                  <In key={t} d={i * 0.1}>
-                    <motion.div whileHover={{ y: -4, boxShadow: `0 14px 36px ${T.gold}18` }} transition={{ duration: 0.25 }}
-                      animate={{ background: T.bgCard, borderColor: T.border }}
-                      style={{ border: `1px solid`, borderRadius: 18, padding: "26px 22px" }}>
-                      <div style={{ width: 34, height: 34, borderRadius: 9, background: T.goldPale, display: "grid", placeItems: "center", marginBottom: 12 }}>
-                        <span style={{ color: T.gold, fontSize: 14 }}>◆</span>
-                      </div>
-                      <div style={{ fontSize: 14, fontWeight: 600, color: T.ink, marginBottom: 6 }}>{t}</div>
-                      <div style={{ fontSize: 12, lineHeight: 1.7, color: T.inkMuted }}>{d}</div>
-                    </motion.div>
-                  </In>
-                ))}
-              </div>
             </div>
           </div>
         </motion.div>
@@ -555,7 +596,6 @@ export default function GoldCare() {
       {/* ── CONTACT ─────────────────────────────────────── */}
       <section id="contact">
         <motion.div animate={{ background: T.surface }} transition={{ duration: 0.4 }} style={{ position: "relative", overflow: "hidden" }}>
-          {/* ghost text */}
           <div className="disp" style={{ position: "absolute", bottom: -10, right: -30, fontSize: "clamp(70px,12vw,160px)", color: T.ink, opacity: 0.03, userSelect: "none", pointerEvents: "none", whiteSpace: "nowrap" }}>CONTACT</div>
 
           <div className="pad" style={{ padding: "120px 44px", maxWidth: 1360, margin: "0 auto", position: "relative", zIndex: 1 }}>
