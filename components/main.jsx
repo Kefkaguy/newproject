@@ -113,10 +113,10 @@ export default function GoldCare() {
   const toggleTheme = () => setTheme(t => t === "light" ? "dark" : "light");
 
   return (
-    <motion.div
+<motion.div
       animate={{ background: T.bg, color: T.ink }}
       transition={{ duration: 0.45 }}
-      style={{ fontFamily: "'DM Sans', sans-serif", overflowX: "hidden", minHeight: "100vh" }}>
+      style={{ background: T.bg, color: T.ink, fontFamily: "'DM Sans', sans-serif", overflowX: "hidden", minHeight: "100vh" }}>
 
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap');
@@ -159,16 +159,20 @@ export default function GoldCare() {
       <motion.nav animate={{ background: T.navBg, borderColor: T.border }} transition={{ duration: 0.4 }}
         style={{ position: "fixed", top: 0, insetInline: 0, zIndex: 100, borderBottom: `1px solid`, backdropFilter: "blur(20px)" }}>
         <div style={{ maxWidth: 1360, margin: "0 auto", padding: "0 40px", height: 66, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          {/* logo */}
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ width: 34, height: 34, borderRadius: 10, background: T.gold, display: "grid", placeItems: "center" }}>
-              <span className="disp" style={{ color: T.bgCard, fontSize: 15 }}>G</span>
-            </div>
-            <div>
-              <div className="disp" style={{ fontSize: 14, letterSpacing: "0.02em" }}>Gold Care</div>
-              <div style={{ fontSize: 9, letterSpacing: "0.2em", color: T.inkMuted, textTransform: "uppercase" }}>Golden State Medical</div>
-            </div>
+        {/* logo */}
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <div style={{
+            width: 44, height: 44, borderRadius: 12,
+            background: T.gold, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0
+          }}>
+            <span className="disp" style={{ color: "#fff", fontSize: 22, fontWeight: 500, lineHeight: 1 }}>G</span>
           </div>
+          <div style={{ width: 1, height: 32, background: T.border, margin: "0 2px" }} />
+          <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <div className="disp" style={{ fontSize: 16, letterSpacing: "0.01em", color: T.ink }}>Gold Care</div>
+            <div style={{ fontSize: 10, letterSpacing: "0.18em", color: T.inkMuted, textTransform: "uppercase" }}>Golden State Medical</div>
+          </div>
+        </div>
 
           {/* desktop links */}
           <div className="nav-desk" style={{ alignItems: "center", gap: 36 }}>

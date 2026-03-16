@@ -7,6 +7,8 @@ import {
   useInView,
   AnimatePresence,
 } from "framer-motion";
+import Link from "next/link";
+import { useEffect } from "react";
 
 // ─── THEMES (identical to main site) ─────────────────────────────────────────
 const THEMES = {
@@ -210,6 +212,7 @@ const CONSULTATION_STEPS = [
 
 // ─── MAIN PAGE ────────────────────────────────────────────────────────────────
 export default function TShapePage() {
+  
   const [theme, setTheme] = useState("light");
   const [navOpen, setNavOpen] = useState(false);
   const [activeHandpiece, setActiveHandpiece] = useState(0);
@@ -219,15 +222,19 @@ export default function TShapePage() {
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const titleY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
   const titleOp = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
-
+useEffect(() => {
+  document.body.style.background = THEMES[theme].bg;
+}, [theme]);
   const nav = ["Technology", "Treatments", "Consultation", "Results", "Book"];
   const toggleTheme = () => setTheme((t) => (t === "light" ? "dark" : "light"));
 
   return (
     <motion.div
-      animate={{ background: T.bg, color: T.ink }}
-      transition={{ duration: 0.45 }}
-      style={{ fontFamily: "'DM Sans', sans-serif", overflowX: "hidden", minHeight: "100vh" }}
+  style={{
+    background: T.bg,
+    color: T.ink,
+    transition: "background 0.3s ease, color 0.3s ease"
+  }}
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap');
@@ -268,16 +275,21 @@ export default function TShapePage() {
         style={{ position: "fixed", top: 0, insetInline: 0, zIndex: 100, borderBottom: "1px solid", backdropFilter: "blur(20px)" }}
       >
         <div style={{ maxWidth: 1360, margin: "0 auto", padding: "0 40px", height: 66, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          
           {/* logo */}
-          <a href="/" style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ width: 34, height: 34, borderRadius: 10, background: T.gold, display: "grid", placeItems: "center" }}>
-              <span className="disp" style={{ color: T.bgCard, fontSize: 15 }}>G</span>
+          <Link href="/" style={{ display: "flex", alignItems: "center", gap: 14, textDecoration: "none" }}>
+            <div style={{
+              width: 44, height: 44, borderRadius: 12,
+              background: T.gold, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0
+            }}>
+              <span className="disp" style={{ color: "#fff", fontSize: 22, fontWeight: 500, lineHeight: 1 }}>G</span>
             </div>
-            <div>
-              <div className="disp" style={{ fontSize: 14, letterSpacing: "0.02em" }}>Gold Care</div>
-              <div style={{ fontSize: 9, letterSpacing: "0.2em", color: T.inkMuted, textTransform: "uppercase" }}>T‑Shape 2 Contouring</div>
+            <div style={{ width: 1, height: 32, background: T.border, margin: "0 2px" }} />
+            <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+              <div className="disp" style={{ fontSize: 16, letterSpacing: "0.01em", color: T.ink }}>Gold Care</div>
+              <div style={{ fontSize: 10, letterSpacing: "0.18em", color: T.inkMuted, textTransform: "uppercase" }}>T‑Shape 2 Contouring</div>
             </div>
-          </a>
+          </Link>
 
           {/* desktop links */}
           <div className="nav-desk" style={{ alignItems: "center", gap: 36 }}>
@@ -340,7 +352,7 @@ export default function TShapePage() {
                   style={{ fontSize: 13, letterSpacing: "0.13em", textTransform: "uppercase", color: T.inkMid }}>{n}</a>
               ))}
               <a href="tel:8183322233" style={{ color: T.gold, fontWeight: 700 }}>(818) 332-2233</a>
-              <a href="/" style={{ fontSize: 13, letterSpacing: "0.13em", textTransform: "uppercase", color: T.inkMuted }}>← Main Site</a>
+              <Link href="/" style={{ fontSize: 13, letterSpacing: "0.13em", textTransform: "uppercase", color: T.inkMuted }}>← Main Site</Link>
             </motion.div>
           )}
         </AnimatePresence>
@@ -543,7 +555,7 @@ export default function TShapePage() {
                     style={{ border: `1px solid ${T.gold}`, borderRadius: 16, padding: "24px 24px", marginTop: 8, background: T.bgCard }}>
                     <div style={{ fontSize: 10, letterSpacing: "0.16em", textTransform: "uppercase", color: T.gold, marginBottom: 8 }}>Smart Connectivity</div>
                     <p style={{ fontSize: 13, lineHeight: 1.7, color: T.inkMuted, fontWeight: 300 }}>
-                      Each handpiece is auto-recognised on the 15" touchscreen. The system displays protocol, handpiece sequence, pathway indications, and cosmetic product guidance.
+                      Each handpiece is auto-recognised on the 15&quot; touchscreen. The system displays protocol, handpiece sequence, pathway indications, and cosmetic product guidance.
                     </p>
                   </motion.div>
                 </div>
@@ -721,7 +733,7 @@ export default function TShapePage() {
                       Ready to contour with <em style={{ color: T.gold }}>T‑Shape 2?</em>
                     </h3>
                     <p style={{ fontSize: 14, lineHeight: 1.8, color: T.inkMuted, fontWeight: 300 }}>
-                      Call or email to schedule your free consultation. We'll assess your goals and design a customized treatment plan.
+                      Call or email to schedule your free consultation. We&apos;ll assess your goals and design a customized treatment plan.
                     </p>
                   </div>
                   <div style={{ marginTop: 40, display: "flex", flexDirection: "column", gap: 10 }}>
@@ -735,11 +747,11 @@ export default function TShapePage() {
                       onMouseLeave={(e) => { e.currentTarget.style.borderColor = T.border; e.currentTarget.style.color = T.inkMuted; }}>
                       Email Us
                     </motion.a>
-                    <a href="/" style={{ textAlign: "center", fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: T.inkMuted, marginTop: 8, transition: "color .2s" }}
+                    <Link href="/" style={{ textAlign: "center", fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: T.inkMuted, marginTop: 8, transition: "color .2s" }}
                       onMouseEnter={(e) => (e.currentTarget.style.color = T.gold)}
                       onMouseLeave={(e) => (e.currentTarget.style.color = T.inkMuted)}>
                       ← Back to Gold Care
-                    </a>
+                    </Link>
                   </div>
                 </motion.div>
               </In>
