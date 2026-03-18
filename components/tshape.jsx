@@ -84,7 +84,7 @@ export default function TShapePage() {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap');
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-        html{scroll-behavior:smooth}
+        html { scroll-behavior: smooth; scroll-padding-top: 66px; }
         a{text-decoration:none;color:inherit}
         ::-webkit-scrollbar{width:3px}
         ::-webkit-scrollbar-thumb{background:#C4982A}

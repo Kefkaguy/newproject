@@ -81,6 +81,7 @@ export function MoonIcon() {
 export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, backLink }) {
   const [navOpen, setNavOpen] = useState(false);
   const T = THEMES[theme];
+  const closeNav = () => setTimeout(() => setNavOpen(false), 100);
 
   return (
     <motion.nav
@@ -162,33 +163,54 @@ export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, back
             (818) 332-2233
           </motion.a>
 
-          {/* Hamburger */}
-          <button
-            className="nav-mob"
-            onClick={() => setNavOpen(v => !v)}
-            style={{ background: "none", border: `1px solid ${T.border}`, borderRadius: 8, padding: "9px 12px", cursor: "pointer", flexDirection: "column", gap: 5, alignItems: "center" }}
-          >
-            <span style={{ display: "block", width: 20, height: 1.5, background: T.ink, borderRadius: 2 }} />
-            <span style={{ display: "block", width: 20, height: 1.5, background: T.ink, borderRadius: 2 }} />
-          </button>
+        {/* Hamburger */}
+        <button
+          className="nav-mob"
+          onClick={() => setNavOpen(v => !v)}
+          style={{
+            background: "none",
+            border: `1px solid ${T.border}`,
+            borderRadius: 8,
+            padding: "9px 12px",
+            cursor: "pointer",
+            flexDirection: "column",
+            gap: 5,
+            alignItems: "center"
+          }}
+        >
+          <span style={{ display: "block", width: 20, height: 1.5, background: T.ink, borderRadius: 2 }} />
+          <span style={{ display: "block", width: 20, height: 1.5, background: T.ink, borderRadius: 2 }} />
+        </button>
         </div>
       </div>
 
-      {/* ── Mobile drawer ── */}
       <AnimatePresence>
         {navOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-            style={{ overflow: "hidden", borderTop: `1px solid ${T.border}`, background: T.bg, padding: "24px 32px", display: "flex", flexDirection: "column", gap: 20 }}
+            initial={{ scaleY: 0, opacity: 0 }}
+            animate={{ scaleY: 1, opacity: 1 }}
+            exit={{ scaleY: 0, opacity: 0 }}
+            style={{
+              transformOrigin: "top",
+              overflow: "hidden",
+              borderTop: `1px solid ${T.border}`,
+              background: T.bg,
+              padding: "24px 32px",
+              display: "flex",
+              flexDirection: "column",
+              gap: 20
+            }}
           >
             {navLinks.map(n => (
-              <a key={n} href={`#${n.toLowerCase()}`} onClick={() => setNavOpen(false)}
+              <a key={n} href={`#${n.toLowerCase()}`} onClick={closeNav}
                 style={{ fontSize: 13, letterSpacing: "0.13em", textTransform: "uppercase", color: T.inkMid }}
               >{n}</a>
             ))}
-            <a href="tel:8183322233" style={{ color: T.gold, fontWeight: 700 }}>(818) 332-2233</a>
+            <a href="tel:8183322233" onClick={closeNav}
+              style={{ color: T.gold, fontWeight: 700 }}>(818) 332-2233</a>
             {backLink && (
-              <Link href={backLink.href} style={{ fontSize: 13, letterSpacing: "0.13em", textTransform: "uppercase", color: T.inkMuted }}>
+              <Link href={backLink.href} onClick={closeNav}
+                style={{ fontSize: 13, letterSpacing: "0.13em", textTransform: "uppercase", color: T.inkMuted }}>
                 {backLink.label}
               </Link>
             )}
