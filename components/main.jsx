@@ -265,7 +265,7 @@ function HeroSlide2({ T, isActive }) {
 }
 
 // ─── HERO CAROUSEL ─────────────────────────────────────────────────────────────
-const AUTO_MS = 4000;
+const AUTO_MS = 7000;
 
 function HeroCarousel({ T }) {
   const [slide, setSlide] = useState(0);
