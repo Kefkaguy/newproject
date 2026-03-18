@@ -185,9 +185,9 @@ export default function TShapePage() {
               Non-invasive FDA-approved technology combining four modalities for cellulite reduction, body sculpting, lymphatic drainage, and skin tightening — no surgery, no downtime.
             </p>
             <div className="hero-btns" style={{ display: "flex", gap: 12, flexShrink: 0 }}>
-              <motion.a href="#book" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
+              <motion.a href="/gallery" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
                 style={{ background: T.ink, color: T.bgCard, padding: "14px 34px", borderRadius: 50, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700 }}>
-                Book a Consultation
+                Gallery
               </motion.a>
               <motion.a href="#technology"
                 style={{ border: `1px solid ${T.border}`, color: T.inkMid, padding: "14px 34px", borderRadius: 50, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 500, transition: "border-color .2s, color .2s" }}

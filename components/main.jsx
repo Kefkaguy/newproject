@@ -27,6 +27,7 @@ const SERVICES = [
   { cat: "Primary Care",    items: ["Annual physicals", "Well-woman exams", "Preventive screenings", "Senior primary care", "Referral to specialists"] },
   { cat: "Chronic Disease", items: ["Diabetes care", "Hypertension mgmt", "Thyroid disorders", "High cholesterol", "Medication management"] },
   { cat: "Wellness",        items: ["Weight management", "Nutrition consultation", "Hormone replacement", "Pain management", "Body contouring"] },
+  { cat: "Pain management", items: ["", "Nutrition consultation", "Hormone replacement", "Pain management", "Body contouring"] },
 ];
 
 const PROVIDERS = [
