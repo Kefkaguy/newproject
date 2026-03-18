@@ -2,6 +2,7 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
 import { GoldCareNav, GoldCareFooter, THEMES, useTheme } from "./GoldCareHeaderFooter";
+import Link from "next/link";
 
 // ─── UTIL ─────────────────────────────────────────────────────────────────────
 function useInV() { const r = useRef(null); const v = useInView(r, { once: true, margin: "-60px" }); return [r, v]; }
@@ -194,57 +195,69 @@ function HeroSlide2({ T, isActive }) {
             </motion.div>
           </div>
 
-          {/* RIGHT — visual card */}
-          <motion.div initial={{ opacity: 0, x: 32 }} animate={isActive ? { opacity: 1, x: 0 } : { opacity: 0, x: 32 }} transition={{ delay: 0.5, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>
-            <div style={{ position: "relative" }}>
-              {/* glow behind */}
-              <div style={{ position: "absolute", inset: -20, background: `radial-gradient(ellipse at 50% 50%, ${T.gold}28, transparent 70%)`, pointerEvents: "none" }} />
+{/* RIGHT — visual card */}
+<motion.div initial={{ opacity: 0, x: 32 }} animate={isActive ? { opacity: 1, x: 0 } : { opacity: 0, x: 32 }} transition={{ delay: 0.5, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>
+  <div style={{ position: "relative" }}>
+    {/* glow behind */}
+    <div style={{ position: "absolute", inset: -20, background: `radial-gradient(ellipse at 50% 50%, ${T.gold}28, transparent 70%)`, pointerEvents: "none" }} />
 
-              {/* card */}
-              <div style={{ border: `1px solid ${T.gold}`, borderRadius: 28, overflow: "hidden", background: T.bgCard, boxShadow: `0 24px 64px ${T.gold}22` }}>
+    {/* card */}
+    <div style={{ border: `1px solid ${T.gold}`, borderRadius: 28, overflow: "hidden", boxShadow: `0 24px 64px ${T.gold}22` }}>
 
-                {/* visual banner */}
-                <div style={{ height: 220, background: `linear-gradient(135deg, ${T.gold}18 0%, ${T.goldPale} 50%, ${T.gold}12 100%)`, position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width="160" height="180" viewBox="0 0 160 180" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ opacity: 0.55 }}>
-                    <path d="M80 10 C60 10 45 25 44 45 C42 60 48 72 50 85 C52 98 46 108 44 120 C40 138 42 160 80 165 C118 160 120 138 116 120 C114 108 108 98 110 85 C112 72 118 60 116 45 C115 25 100 10 80 10Z" stroke={T.gold} strokeWidth="1.5" fill={`${T.gold}18`} />
-                    <path d="M54 92 Q80 82 106 92" stroke={T.gold} strokeWidth="1" opacity="0.6" fill="none" />
-                    <path d="M46 118 Q80 110 114 118" stroke={T.gold} strokeWidth="1" opacity="0.5" fill="none" />
-                    <circle cx="80" cy="50" r="3" fill={T.gold} opacity="0.7" />
-                    <circle cx="62" cy="95" r="2" fill={T.gold} opacity="0.5" />
-                    <circle cx="98" cy="95" r="2" fill={T.gold} opacity="0.5" />
-                    <circle cx="80" cy="140" r="2.5" fill={T.gold} opacity="0.6" />
-                    {[0,1,2,3].map(n => (
-                      <line key={n} x1="30" y1={60 + n*22} x2="130" y2={60 + n*22} stroke={T.gold} strokeWidth="0.4" opacity="0.2" strokeDasharray="4 6" />
-                    ))}
-                  </svg>
-                  <div style={{ position: "absolute", top: 16, right: 16, background: T.gold, borderRadius: 50, padding: "6px 14px", fontSize: 8, letterSpacing: "0.2em", textTransform: "uppercase", color: "#fff", fontWeight: 700 }}>
-                    Non-Invasive
-                  </div>
-                  {/* animated scan line */}
-                  <motion.div
-                    animate={{ top: ["20%", "78%", "20%"] }}
-                    transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-                    style={{ position: "absolute", left: 0, right: 0, height: 2, background: `linear-gradient(to right, transparent, ${T.gold}, transparent)`, opacity: 0.6 }} />
-                </div>
+      {/* image — tall, no bottom strip, let the image speak */}
+      <div style={{ position: "relative" }}>
+        <img
+          src="/image.png"
+          alt="T-Shape 2 body contouring machine"
+          style={{
+            width: "100%",
+            height: 520,
+            objectFit: "cover",
+            objectPosition: "center top",
+            display: "block",
+          }}
+        />
 
-                {/* benefits list */}
-                <div style={{ padding: "6px 0" }}>
-                  {TSHAPE_BENEFITS.map((b, i) => (
-                    <div key={b.label} style={{ display: "flex", alignItems: "center", gap: 14, padding: "13px 22px", borderBottom: i < TSHAPE_BENEFITS.length - 1 ? `1px solid ${T.borderSub}` : "none" }}>
-                      <div style={{ width: 32, height: 32, borderRadius: 9, background: T.goldPale, display: "grid", placeItems: "center", flexShrink: 0, fontSize: 13, color: T.gold }}>
-                        {b.icon}
-                      </div>
-                      <div style={{ flex: 1 }}>
-                        <div style={{ fontSize: 11, fontWeight: 600, color: T.ink }}>{b.label}</div>
-                        <div style={{ fontSize: 10, color: T.inkMuted, marginTop: 1 }}>{b.desc}</div>
-                      </div>
-                      <span style={{ fontSize: 10, color: T.gold, opacity: 0.5 }}>›</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </motion.div>
+        {/* subtle gold gradient overlay at bottom edge */}
+        <div style={{
+          position: "absolute", bottom: 0, left: 0, right: 0, height: 100,
+          background: `linear-gradient(to top, ${T.gold}22, transparent)`,
+          pointerEvents: "none",
+        }} />
+
+        {/* Non-Invasive badge — top right */}
+        <div style={{
+          position: "absolute", top: 18, right: 18,
+          background: T.gold, borderRadius: 50,
+          padding: "7px 16px", fontSize: 8,
+          letterSpacing: "0.22em", textTransform: "uppercase",
+          color: "#fff", fontWeight: 700,
+        }}>
+          Non-Invasive
+        </div>
+
+        {/* bottom-left label */}
+        <div style={{
+          position: "absolute", bottom: 20, left: 20,
+          display: "flex", flexDirection: "column", gap: 4,
+        }}>
+          <div style={{ fontSize: 13, fontWeight: 600, color: "#fff", letterSpacing: "0.01em" }}>T‑Shape 2 Body Contouring</div>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+            {["FDA Cleared", "No Surgery", "No Downtime"].map(tag => (
+              <span key={tag} style={{
+                fontSize: 9, letterSpacing: "0.16em", textTransform: "uppercase",
+                color: T.gold, border: `1px solid ${T.gold}88`,
+                borderRadius: 50, padding: "3px 10px", fontWeight: 600,
+                background: "rgba(0,0,0,0.4)",
+              }}>{tag}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</motion.div>
         </div>
       </div>
     </div>
@@ -440,63 +453,78 @@ export default function GoldCare() {
         </motion.div>
       </section>
 
-      {/* ── SERVICES ────────────────────────────────────── */}
-      <section id="services">
-        <motion.div animate={{ background: T.surface }} transition={{ duration: 0.4 }}>
-          <div className="pad" style={{ padding: "120px 44px", maxWidth: 1360, margin: "0 auto" }}>
-            <In>
-              <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
-                <div style={{ height: 1, width: 28, background: T.gold }} />
-                <span style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.gold, fontWeight: 500 }}>Services</span>
-              </div>
-              <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 24, alignItems: "flex-end", marginBottom: 60 }}>
-                <h2 className="disp" style={{ fontSize: "clamp(34px,4vw,58px)", fontWeight: 400, lineHeight: 1.12, color: T.ink, maxWidth: 560 }}>
-                  Prevention, wellness &amp; <em style={{ color: T.gold }}>everyday medical support.</em>
-                </h2>
-                <p style={{ fontSize: 14, lineHeight: 1.8, color: T.inkMuted, maxWidth: 280, fontWeight: 300 }}>
-                  From routine checkups to chronic condition management — everything under one roof.
-                </p>
-              </div>
-            </In>
+{/* ── SERVICES ────────────────────────────────────────────────────────────── */}
+<section id="services">
+  <motion.div animate={{ background: T.surface }} transition={{ duration: 0.4 }}>
+    <div className="pad" style={{ padding: "120px 44px", maxWidth: 1360, margin: "0 auto" }}>
 
-            <motion.div animate={{ borderColor: T.border }} transition={{ duration: 0.4 }}
-              className="srv-row" style={{ display: "flex", border: `1px solid`, borderRadius: 20, overflow: "hidden" }}>
-              <div className="srv-tabs" style={{ display: "flex", flexDirection: "column", flexShrink: 0, minWidth: 176 }}>
-                {SERVICES.map((s, i) => (
-                  <motion.button key={s.cat} onClick={() => setActiveService(i)}
-                    animate={{ background: activeService === i ? T.goldPale : "transparent", borderLeftColor: activeService === i ? T.gold : "transparent" }}
-                    transition={{ duration: 0.25 }}
-                    className="srv-tab-item"
-                    style={{ borderRight: `1px solid ${T.border}`, borderLeft: `2px solid transparent`, borderBottom: `1px solid ${T.borderSub}`, padding: "20px 22px", textAlign: "left", cursor: "pointer", transition: "all .2s" }}>
-                    <div style={{ fontSize: 9, letterSpacing: "0.2em", textTransform: "uppercase", color: activeService === i ? T.gold : T.inkMuted, marginBottom: 4 }}>0{i+1}</div>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: activeService === i ? T.ink : T.inkMuted }}>{s.cat}</div>
-                  </motion.button>
-                ))}
-              </div>
+      {/* Header */}
+      <In>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
+          <div style={{ height: 1, width: 28, background: T.gold }} />
+          <span style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.gold, fontWeight: 500 }}>Services</span>
+        </div>
+        <h2 className="disp" style={{ fontSize: "clamp(34px,4vw,58px)", fontWeight: 400, lineHeight: 1.12, color: T.ink, marginBottom: 8, maxWidth: 560 }}>
+          Prevention, wellness &amp; <em style={{ color: T.gold }}>everyday medical support.</em>
+        </h2>
+        <p style={{ fontSize: 14, lineHeight: 1.8, color: T.inkMuted, marginBottom: 40, fontWeight: 300 }}>
+          From routine checkups to chronic condition management — everything under one roof.
+        </p>
+      </In>
 
-              <AnimatePresence mode="wait">
-                <motion.div key={activeService}
-                  initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -14 }}
-                  transition={{ duration: 0.3 }}
-                  style={{ flex: 1, display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(190px,1fr))" }}>
-                  {SERVICES[activeService].items.map((item, i) => (
-                    <motion.div key={item} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}
-                      style={{ padding: "20px 20px", borderBottom: `1px solid ${T.borderSub}`, borderRight: `1px solid ${T.borderSub}`, display: "flex", alignItems: "center", gap: 10 }}>
-                      <span style={{ width: 5, height: 5, borderRadius: "50%", background: T.gold, flexShrink: 0 }} />
-                      <span style={{ fontSize: 13, color: T.ink, lineHeight: 1.4 }}>{item}</span>
-                    </motion.div>
-                  ))}
-                  <div style={{ padding: "20px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <a href="#contact" style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: T.gold, display: "flex", alignItems: "center", gap: 6 }}>
-                      Book now →
-                    </a>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </motion.div>
-          </div>
-        </motion.div>
-      </section>
+      {/* Tab pills */}
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 24 }}>
+        {SERVICES.map((s, i) => (
+          <motion.button key={s.cat} onClick={() => setActiveService(i)}
+            animate={{
+              background: activeService === i ? T.gold : T.bgCard,
+              color: activeService === i ? "#fff" : T.inkMid,
+              borderColor: activeService === i ? T.gold : T.border,
+            }}
+            transition={{ duration: 0.2 }}
+            style={{ border: "1px solid", borderRadius: 50, padding: "9px 20px", cursor: "pointer", fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 600 }}>
+            {s.cat}
+          </motion.button>
+        ))}
+      </div>
+
+      {/* Panel */}
+      <motion.div animate={{ borderColor: T.border }} style={{ border: "1px solid", borderRadius: 20, overflow: "hidden", background: T.bgCard }}>
+        {/* Panel header */}
+        <div style={{ padding: "18px 24px", borderBottom: `1px solid ${T.borderSub}`, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <span style={{ fontSize: 13, fontWeight: 600, color: T.ink }}>{SERVICES[activeService].cat}</span>
+          <span style={{ fontSize: 11, color: T.inkMuted, background: T.bgAlt, padding: "3px 10px", borderRadius: 20 }}>
+            {SERVICES[activeService].items.length} services
+          </span>
+        </div>
+
+        {/* Items grid */}
+        <AnimatePresence mode="wait">
+          <motion.div key={activeService}
+            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25 }}
+            style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))" }}>
+            {SERVICES[activeService].items.map((item, i) => (
+              <motion.div key={item} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
+                style={{ display: "flex", alignItems: "center", gap: 10, padding: "16px 20px", borderBottom: `1px solid ${T.borderSub}`, borderRight: `1px solid ${T.borderSub}` }}>
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: T.gold, flexShrink: 0, opacity: 0.7 }} />
+                <span style={{ fontSize: 13, color: T.ink, lineHeight: 1.4 }}>{item}</span>
+              </motion.div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
+
+        {/* CTA */}
+        <div style={{ padding: "14px 24px", display: "flex", justifyContent: "flex-end" }}>
+          <a href="#contact" style={{ fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: T.gold, fontWeight: 500 }}>
+            Book now →
+          </a>
+        </div>
+      </motion.div>
+
+    </div>
+  </motion.div>
+</section>
 
       {/* ── PROVIDERS ───────────────────────────────────── */}
       <section id="providers">
