@@ -17,7 +17,7 @@ export const THEMES = {
     borderSub:   "#E8DFC8",
     ink:         "#1C1812",
     inkMid:      "#4A3F2C",
-    inkMuted:    "#8A7A5E",
+    inkMuted:    "#5A4E3A",
     gold:        "#A87C20",
     goldHov:     "#C49535",
     goldPale:    "#F0E0B0",
@@ -35,7 +35,7 @@ export const THEMES = {
     borderSub:   "#1F1C16",
     ink:         "#F0E8D4",
     inkMid:      "#C4B898",
-    inkMuted:    "#7A6E55",
+    inkMuted:    "#A89C7A",
     gold:        "#C4982A",
     goldHov:     "#E0B84A",
     goldPale:    "#2A2210",
@@ -107,7 +107,7 @@ export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, back
         <div className="nav-desk" style={{ alignItems: "center", gap: 36 }}>
           {navLinks.map(n => (
             <a key={n} href={`#${n.toLowerCase()}`}
-              style={{ fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: T.inkMid, transition: "color .2s" }}
+              style={{ fontSize: 13, letterSpacing: "0.14em", fontWeight: "500", textTransform: "uppercase", color: T.inkMid, transition: "color .2s" }}
               onMouseEnter={e => e.currentTarget.style.color = T.gold}
               onMouseLeave={e => e.currentTarget.style.color = T.inkMid}
             >{n}</a>

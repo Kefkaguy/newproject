@@ -1,9 +1,8 @@
 @import "tailwindcss";
-
 html, body {
-  background: #F5EDD6;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400; /* ← was effectively 300 in many places */
   color: #1C1812;
-  text-decoration: solid;
 }
 
 [data-theme="dark"] html,
@@ -13,3 +12,4 @@ body[data-theme="dark"] {
   background: #0C0B09;
   color: #F0E8D4;
 }
+

@@ -91,10 +91,11 @@ function HeroSlide1({ T, isActive }) {
             </motion.div>
           </div>
         ))}
+        
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ delay: 0.9, duration: 0.7 }}
           style={{ marginTop: 40 }}>
-          <p style={{ fontSize: 14, lineHeight: 1.9, color: T.inkMuted, maxWidth: 480, fontWeight: 300, marginBottom: 36, letterSpacing: "0.01em" }}>
+          <p style={{ fontSize: 14, lineHeight: 1.9, color: T.inkMuted, maxWidth: 480, fontWeight: 400, marginBottom: 36, letterSpacing: "0.01em" }}>
             Gold Care Golden State Medical provides primary care rooted in prevention, personalized wellness, and long-term patient relationships.
           </p>
           <div className="hero-btns" style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
@@ -110,8 +111,13 @@ function HeroSlide1({ T, isActive }) {
             </motion.a>
           </div>
         </motion.div>
+        
       </div>
+      
+
+
     </div>
+    
   );
 }
 
@@ -170,7 +176,7 @@ function HeroSlide2({ T, isActive }) {
             ))}
 
             <motion.div initial={{ opacity: 0, y: 20 }} animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ delay: 0.85, duration: 0.7 }}>
-              <p style={{ fontSize: 14, lineHeight: 1.9, color: T.inkMuted, maxWidth: 400, fontWeight: 300, marginTop: 28, marginBottom: 32 }}>
+              <p style={{ fontSize: 14, lineHeight: 1.9, color: T.inkMuted, maxWidth: 400, fontWeight: 400, marginTop: 28, marginBottom: 32 }}>
                 FDA-cleared, non-invasive body sculpting that targets fat, reduces cellulite, and tightens skin — with zero surgery or downtime.
               </p>
 
@@ -196,69 +202,69 @@ function HeroSlide2({ T, isActive }) {
             </motion.div>
           </div>
 
-{/* RIGHT — visual card */}
-<motion.div initial={{ opacity: 0, x: 32 }} animate={isActive ? { opacity: 1, x: 0 } : { opacity: 0, x: 32 }} transition={{ delay: 0.5, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>
-  <div style={{ position: "relative" }}>
-    {/* glow behind */}
-    <div style={{ position: "absolute", inset: -20, background: `radial-gradient(ellipse at 50% 50%, ${T.gold}28, transparent 70%)`, pointerEvents: "none" }} />
+          {/* RIGHT — visual card */}
+          <motion.div initial={{ opacity: 0, x: 32 }} animate={isActive ? { opacity: 1, x: 0 } : { opacity: 0, x: 32 }} transition={{ delay: 0.5, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>
+            <div style={{ position: "relative" }}>
+              {/* glow behind */}
+              <div style={{ position: "absolute", inset: -20, background: `radial-gradient(ellipse at 50% 50%, ${T.gold}28, transparent 70%)`, pointerEvents: "none" }} />
 
-    {/* card */}
-    <div style={{ border: `1px solid ${T.gold}`, borderRadius: 28, overflow: "hidden", boxShadow: `0 24px 64px ${T.gold}22` }}>
+              {/* card */}
+              <div style={{ border: `1px solid ${T.gold}`, borderRadius: 28, overflow: "hidden", boxShadow: `0 24px 64px ${T.gold}22` }}>
 
-      {/* image — tall, no bottom strip, let the image speak */}
-      <div style={{ position: "relative" }}>
-        <img
-          src="/image.png"
-          alt="T-Shape 2 body contouring machine"
-          style={{
-            width: "100%",
-            height: 520,
-            objectFit: "cover",
-            objectPosition: "center top",
-            display: "block",
-          }}
-        />
+                {/* image — tall, no bottom strip, let the image speak */}
+                <div style={{ position: "relative" }}>
+                  <img
+                    src="/image.png"
+                    alt="T-Shape 2 body contouring machine"
+                    style={{
+                      width: "100%",
+                      height: 520,
+                      objectFit: "cover",
+                      objectPosition: "center top",
+                      display: "block",
+                    }}
+                  />
 
-        {/* subtle gold gradient overlay at bottom edge */}
-        <div style={{
-          position: "absolute", bottom: 0, left: 0, right: 0, height: 100,
-          background: `linear-gradient(to top, ${T.gold}22, transparent)`,
-          pointerEvents: "none",
-        }} />
+                  {/* subtle gold gradient overlay at bottom edge */}
+                  <div style={{
+                    position: "absolute", bottom: 0, left: 0, right: 0, height: 100,
+                    background: `linear-gradient(to top, ${T.gold}22, transparent)`,
+                    pointerEvents: "none",
+                  }} />
 
-        {/* Non-Invasive badge — top right */}
-        <div style={{
-          position: "absolute", top: 18, right: 18,
-          background: T.gold, borderRadius: 50,
-          padding: "7px 16px", fontSize: 8,
-          letterSpacing: "0.22em", textTransform: "uppercase",
-          color: "#fff", fontWeight: 700,
-        }}>
-          Non-Invasive
-        </div>
+                  {/* Non-Invasive badge — top right */}
+                  <div style={{
+                    position: "absolute", top: 18, right: 18,
+                    background: T.gold, borderRadius: 50,
+                    padding: "7px 16px", fontSize: 8,
+                    letterSpacing: "0.22em", textTransform: "uppercase",
+                    color: "#fff", fontWeight: 700,
+                  }}>
+                    Non-Invasive
+                  </div>
 
-        {/* bottom-left label */}
-        <div style={{
-          position: "absolute", bottom: 20, left: 20,
-          display: "flex", flexDirection: "column", gap: 4,
-        }}>
-          <div style={{ fontSize: 13, fontWeight: 600, color: "#fff", letterSpacing: "0.01em" }}>T‑Shape 2 Body Contouring</div>
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-            {["FDA Cleared", "No Surgery", "No Downtime"].map(tag => (
-              <span key={tag} style={{
-                fontSize: 9, letterSpacing: "0.16em", textTransform: "uppercase",
-                color: T.gold, border: `1px solid ${T.gold}88`,
-                borderRadius: 50, padding: "3px 10px", fontWeight: 600,
-                background: "rgba(0,0,0,0.4)",
-              }}>{tag}</span>
-            ))}
-          </div>
-        </div>
-      </div>
+                  {/* bottom-left label */}
+                  <div style={{
+                    position: "absolute", bottom: 20, left: 20,
+                    display: "flex", flexDirection: "column", gap: 4,
+                  }}>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: "#fff", letterSpacing: "0.01em" }}>T‑Shape 2 Body Contouring</div>
+                    <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                      {["FDA Cleared", "No Surgery", "No Downtime"].map(tag => (
+                        <span key={tag} style={{
+                          fontSize: 9, letterSpacing: "0.16em", textTransform: "uppercase",
+                          color: T.gold, border: `1px solid ${T.gold}88`,
+                          borderRadius: 50, padding: "3px 10px", fontWeight: 600,
+                          background: "rgba(0,0,0,0.4)",
+                        }}>{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
 
-    </div>
-  </div>
-</motion.div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </div>
