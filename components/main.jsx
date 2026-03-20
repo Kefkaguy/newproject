@@ -23,11 +23,11 @@ function In({ children, d = 0, y = 28, x = 0 }) {
 const HOME_NAV = ["About", "Services", "Providers", "Patients", "Contact"];
 
 const SERVICES = [
-  { cat: "Diagnostics",     items: ["Blood collection", "Urine specimen collection", "EKG testing", "In-house ultrasound", "Vital scan & screening"] },
   { cat: "Primary Care",    items: ["Annual physicals", "Well-woman exams", "Preventive screenings", "Senior primary care", "Referral to specialists"] },
+  { cat: "Diagnostics Testing",     items: ["Blood collection", "Urine specimen collection", "EKG testing", "In-house ultrasound", "Vital scan & screening", "And more.."] },
   { cat: "Chronic Disease", items: ["Diabetes care", "Hypertension mgmt", "Thyroid disorders", "High cholesterol", "Medication management"] },
-  { cat: "Wellness",        items: ["Weight management", "Nutrition consultation", "Hormone replacement", "Pain management", "Body contouring"] },
-  { cat: "Pain management", items: ["", "Nutrition consultation", "Hormone replacement", "Pain management", "Body contouring"] },
+  { cat: "Weight-Management/Wellness",        items: ["Weight management", "Nutrition consultation", "Hormone replacement therapy", "And more.."] },
+  { cat: "Pain management", items: ["Wide variety of pain management services", "Intramuscular injections", "Intraarticular injections", "Pain trgiger point injections", "Radiofrequency", "TMJ management"] },
 ];
 
 const PROVIDERS = [
