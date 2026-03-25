@@ -41,17 +41,17 @@ const TECHNOLOGIES = [
 ];
 
 const HANDPIECES = [
-  { name: "Roll",       subtitle: "Body Handpiece",              areas: "Back · Abdomen · Thighs · Buttocks", tech: ["Bipolar RF", "Vacuum", "LLLT Laser"],                        desc: "Vacuum-assisted bipolar motorised handpiece for reshaping body contour and improving cellulite. 4 types of dynamic pulses.", icon: "⬭" },
-  { name: "Multipolar", subtitle: "Body Handpiece (Big & Medium)", areas: "Back · Abdomen · Thighs",          tech: ["Bipolar RF", "Vacuum", "LLLT Laser", "Mesoporation"],         desc: "Four-plus electrodes transmit a focused, uniform current for body slimming and muscle relaxation. Available in two sizes.", icon: "◈" },
-  { name: "Multipolar", subtitle: "Face Handpiece",              areas: "Forehead · Cheeks · Jaw · Neck",    tech: ["Bipolar RF", "Vacuum", "LLLT Laser", "Mesoporation"],         desc: "Lymphatic drainage and facial firming. 4 electrodes heat surface and deep skin layers. 3 types of dynamic pulses.", icon: "◇" },
-  { name: "Mesosphere", subtitle: "Body Handpiece",              areas: "Total Body",                        tech: ["Compressive Microvibration"],                                  desc: "45 soft silicone spheres deliver microvibration for lymphatic drainage, detox action, oedema reduction, and tissue oxygenation.", icon: "⬡" },
+  { name: "Roll",       subtitle: "Body Handpiece",               areas: "Back · Abdomen · Thighs · Buttocks", tech: ["Bipolar RF", "Vacuum", "LLLT Laser"],                desc: "Vacuum-assisted bipolar motorised handpiece for reshaping body contour and improving cellulite. 4 types of dynamic pulses.", icon: "⬭" },
+  { name: "Multipolar", subtitle: "Body Handpiece (Big & Medium)", areas: "Back · Abdomen · Thighs",           tech: ["Bipolar RF", "Vacuum", "LLLT Laser", "Mesoporation"], desc: "Four-plus electrodes transmit a focused, uniform current for body slimming and muscle relaxation. Available in two sizes.", icon: "◈" },
+  { name: "Multipolar", subtitle: "Face Handpiece",               areas: "Forehead · Cheeks · Jaw · Neck",    tech: ["Bipolar RF", "Vacuum", "LLLT Laser", "Mesoporation"], desc: "Lymphatic drainage and facial firming. 4 electrodes heat surface and deep skin layers. 3 types of dynamic pulses.", icon: "◇" },
+  { name: "Mesosphere", subtitle: "Body Handpiece",               areas: "Total Body",                        tech: ["Compressive Microvibration"],                         desc: "45 soft silicone spheres deliver microvibration for lymphatic drainage, detox action, oedema reduction, and tissue oxygenation.", icon: "⬡" },
 ];
 
 const CELLULITE_STAGES = [
-  { n: "01", name: "Stage 1 — Edema",    desc: "Capillary membrane is altered. Plasma leaks into the interstitial space, causing stagnation and swelling.", severity: "Early" },
-  { n: "02", name: "Stage 2 — Hypoxia",  desc: "Edema prevents cellular respiration. Clots form, toxins stagnate, and a strong inflammatory response follows.", severity: "Moderate" },
+  { n: "01", name: "Stage 1 — Edema",     desc: "Capillary membrane is altered. Plasma leaks into the interstitial space, causing stagnation and swelling.", severity: "Early" },
+  { n: "02", name: "Stage 2 — Hypoxia",   desc: "Edema prevents cellular respiration. Clots form, toxins stagnate, and a strong inflammatory response follows.", severity: "Moderate" },
   { n: "03", name: "Stage 3 — Sclerosis", desc: "Collagen fibers encapsulate degenerate fat cells. Classic orange-peel effect, painful to the touch.", severity: "Advanced" },
-  { n: "04", name: "Stage 4 — Fibrosis", desc: "Collagen adheres to muscles. Characteristic 'mattress' or 'quilt' skin appearance. Typically irreversible.", severity: "Severe" },
+  { n: "04", name: "Stage 4 — Fibrosis",  desc: "Collagen adheres to muscles. Characteristic 'mattress' or 'quilt' skin appearance. Typically irreversible.", severity: "Severe" },
 ];
 
 const TREATMENT_PLANS = [
@@ -61,16 +61,123 @@ const TREATMENT_PLANS = [
 ];
 
 const CONSULTATION_STEPS = [
-  { n: "01", title: "Visual Test",    desc: "Identify excess fat pockets, cellulite, and skin laxity. Assess skin tone and elasticity to determine suitable treatments." },
-  { n: "02", title: "Pinch Test",     desc: "Differentiate fat from loose skin. Feel for uneven heat distribution, poor circulation, and assess snap-back elasticity." },
-  { n: "03", title: "Dimple Test",    desc: "If dimples remain when skin is lifted — cellulite. If they smooth out — skin laxity. Critical for treatment selection." },
-  { n: "04", title: "Before Photos",  desc: "Consistent lighting, neutral background, genie pose, front/side/back angles. No filters. These anchor progress tracking." },
+  { n: "01", title: "Visual Test",   desc: "Identify excess fat pockets, cellulite, and skin laxity. Assess skin tone and elasticity to determine suitable treatments." },
+  { n: "02", title: "Pinch Test",    desc: "Differentiate fat from loose skin. Feel for uneven heat distribution, poor circulation, and assess snap-back elasticity." },
+  { n: "03", title: "Dimple Test",   desc: "If dimples remain when skin is lifted — cellulite. If they smooth out — skin laxity. Critical for treatment selection." },
+  { n: "04", title: "Before Photos", desc: "Consistent lighting, neutral background, genie pose, front/side/back angles. No filters. These anchor progress tracking." },
 ];
+
+// ─── VIDEO DATA ───────────────────────────────────────────────────────────────
+const VIDEOS_EN = [
+  {
+    src: "/videos/t-shape-ad.mp4",
+    title: "T‑Shape 2 — Official Ad",
+    desc: "Full feature overview of the T‑Shape 2 system.",
+    tag: "Featured",
+    aspect: "16/9",
+  },
+  {
+    src: "/videos/meet-the-tshape.mp4",
+    title: "Meet the T‑Shape 2",
+    desc: "Introducing the technology behind the treatment.",
+    tag: "Overview",
+    aspect: "9/16",
+  },
+  {
+    src: "/videos/cant-lose-fat.mp4",
+    title: "Can't Lose Fat?",
+    desc: "Why diet alone isn't always enough — and how T‑Shape helps.",
+    tag: "Education",
+    aspect: "9/16",
+  },
+  {
+    src: "/videos/who-has-time.mp4",
+    title: "Who Has Time?",
+    desc: "Fast, effective sessions that fit your schedule.",
+    tag: "Lifestyle",
+    aspect: "9/16",
+  },
+  {
+    src: "/videos/cellulite-ad.mp4",
+    title: "Cellulite — Real Results",
+    desc: "Before-and-after focused cellulite reduction showcase.",
+    tag: "Results",
+    aspect: "9/16",
+  },
+];
+
+const VIDEOS_ES = [
+  {
+    src: "/videos/cellulite-ad-es.mp4",
+    title: "Celulitis — Resultados Reales",
+    desc: "Demostración de reducción de celulitis antes y después.",
+    tag: "Resultados",
+    aspect: "9/16",
+  },
+  {
+    src: "/videos/meet-the-tshape-es.mp4",
+    title: "Conoce el T‑Shape 2",
+    desc: "Presentamos la tecnología detrás del tratamiento.",
+    tag: "Introducción",
+    aspect: "9/16",
+  },
+];
+
+// ─── VIDEO CARD ───────────────────────────────────────────────────────────────
+function VideoCard({ video, T, d = 0 }) {
+  return (
+    <In d={d}>
+      <motion.div
+        whileHover={{ y: -4, boxShadow: `0 20px 60px ${T.gold}22` }}
+        transition={{ duration: 0.25 }}
+        style={{
+          border: `1px solid ${T.border}`,
+          borderRadius: 20,
+          overflow: "hidden",
+          background: T.bgCard,
+          display: "flex",
+          flexDirection: "column",
+          height: "100%",
+        }}
+      >
+        <div style={{
+          position: "relative",
+          background: "#000",
+          aspectRatio: video.aspect,
+          width: "100%",
+          flexShrink: 0,
+        }}>
+          <video
+            src={video.src}
+            controls
+            playsInline
+            preload="metadata"
+            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          />
+          <div style={{
+            position: "absolute", top: 12, left: 12,
+            background: video.tag === "Featured" || video.tag === "Trending" ? T.gold : "rgba(0,0,0,0.55)",
+            borderRadius: 50, padding: "5px 13px",
+            fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase",
+            color: "#fff", fontWeight: 700, backdropFilter: "blur(4px)",
+          }}>
+            {video.tag}
+          </div>
+        </div>
+        <div style={{ padding: "18px 20px 20px", flex: 1, display: "flex", flexDirection: "column", gap: 6 }}>
+          <div style={{ fontSize: 14, fontWeight: 600, color: T.ink, lineHeight: 1.35 }}>{video.title}</div>
+          <div style={{ fontSize: 12, color: T.inkMuted, fontWeight: 300, lineHeight: 1.6, flex: 1 }}>{video.desc}</div>
+        </div>
+      </motion.div>
+    </In>
+  );
+}
 
 // ─── MAIN PAGE ────────────────────────────────────────────────────────────────
 export default function TShapePage() {
   const [theme, setTheme] = useTheme();
   const [activeHandpiece, setActiveHandpiece] = useState(0);
+  const [videoLang, setVideoLang] = useState("en");
   const T = THEMES[theme];
 
   const heroRef = useRef(null);
@@ -78,6 +185,8 @@ export default function TShapePage() {
   const titleY  = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
   const titleOp = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
 
+  const activeVideos = videoLang === "en" ? VIDEOS_EN : VIDEOS_ES;
+  const [featuredVideo, ...gridVideos] = activeVideos;
 
   return (
     <motion.div style={{ background: T.bg, color: T.ink, transition: "background 0.3s ease, color 0.3s ease" }}>
@@ -106,10 +215,13 @@ export default function TShapePage() {
           .plan-grid{grid-template-columns:1fr!important}
           .hero-btns{flex-direction:column!important}
           .hero-btns a{text-align:center!important}
+          .video-grid{grid-template-columns:1fr 1fr!important}
+          .video-featured-row{grid-template-columns:1fr!important}
         }
         @media(max-width:520px){
           .four-col{grid-template-columns:1fr!important}
           .stage-grid{grid-template-columns:1fr!important}
+          .video-grid{grid-template-columns:1fr!important}
         }
       `}</style>
 
@@ -124,18 +236,15 @@ export default function TShapePage() {
 
       {/* ── HERO ────────────────────────────────────────── */}
       <section ref={heroRef} style={{ minHeight: "100svh", position: "relative", display: "flex", alignItems: "center", overflow: "hidden", paddingTop: 66 }}>
-        {/* ambient blobs */}
         <motion.div animate={{ opacity: theme === "light" ? 1 : 0.3 }} transition={{ duration: 0.5 }}
           style={{ position: "absolute", inset: 0, pointerEvents: "none",
             background: `radial-gradient(ellipse 70% 60% at 70% 35%, ${T.goldPale}, transparent 65%), radial-gradient(ellipse 40% 50% at 0% 90%, ${T.goldPale}88, transparent)` }} />
 
-        {/* big ghost text */}
         <div className="disp" style={{ position: "absolute", right: "-3%", top: "50%", transform: "translateY(-50%)",
           fontSize: "clamp(80px,16vw,200px)", color: T.ink, opacity: 0.03, userSelect: "none", pointerEvents: "none", whiteSpace: "nowrap" }}>
           T-SHAPE 2
         </div>
 
-        {/* decorative lines */}
         <div style={{ position: "absolute", top: 110, right: 44, display: "flex", flexDirection: "column", gap: 5, alignItems: "flex-end" }}>
           {[72, 44, 22].map((w, i) => (
             <motion.div key={i} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }}
@@ -144,7 +253,6 @@ export default function TShapePage() {
           ))}
         </div>
 
-        {/* FDA badge */}
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8 }}
           style={{ position: "absolute", bottom: 40, right: 44, display: "flex", alignItems: "center", gap: 10 }}>
           <motion.div animate={{ borderColor: T.gold, color: T.gold }}
@@ -153,7 +261,6 @@ export default function TShapePage() {
           </motion.div>
         </motion.div>
 
-        {/* location tag */}
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8 }}
           style={{ position: "absolute", bottom: 40, left: 44, display: "flex", alignItems: "center", gap: 10 }}>
           <div style={{ width: 1, height: 36, background: T.gold }} />
@@ -184,10 +291,12 @@ export default function TShapePage() {
             <p style={{ fontSize: 17, lineHeight: 1.85, color: T.inkMuted, maxWidth: 430, fontWeight: 500 }}>
               Non-invasive FDA-approved technology combining four modalities for cellulite reduction, body sculpting, lymphatic drainage, and skin tightening — no surgery, no downtime.
             </p>
-            <div className="hero-btns" style={{ display: "flex", gap: 12, flexShrink: 0 }}>
-              <motion.a href="/gallery" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
-                style={{ background: T.ink, color: T.bgCard, padding: "14px 34px", borderRadius: 50, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700 }}>
-                Gallery
+
+            {/* ── HERO CTA BUTTONS ── */}
+            <div className="hero-btns" style={{ display: "flex", gap: 12, flexShrink: 0, flexWrap: "wrap" }}>
+              <motion.a href="#videos" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
+                style={{ background: T.gold, color: "#fff", padding: "14px 34px", borderRadius: 50, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700 }}>
+                Watch Videos
               </motion.a>
               <motion.a href="#technology"
                 style={{ border: `1px solid ${T.border}`, color: T.inkMid, padding: "14px 34px", borderRadius: 50, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 500, transition: "border-color .2s, color .2s" }}
@@ -195,10 +304,42 @@ export default function TShapePage() {
                 onMouseLeave={e => { e.currentTarget.style.borderColor = T.border; e.currentTarget.style.color = T.inkMid; }}>
                 How It Works ↓
               </motion.a>
+              {/* ── GALLERY BUTTON (new) ── */}
+              <motion.a
+                href="/gallery"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                style={{
+                  border: `1px solid ${T.gold}`,
+                  color: T.gold,
+                  padding: "14px 34px",
+                  borderRadius: 50,
+                  fontSize: 11,
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  fontWeight: 600,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  transition: "background .2s, color .2s",
+                }}
+                onMouseEnter={e => { e.currentTarget.style.background = T.gold; e.currentTarget.style.color = "#fff"; }}
+                onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = T.gold; }}
+              >
+                {/* Film-strip icon */}
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0 }}>
+                  <rect x="1" y="2" width="12" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.1" />
+                  <rect x="1" y="4.5" width="2" height="2" rx="0.4" fill="currentColor" opacity="0.6" />
+                  <rect x="1" y="7.5" width="2" height="2" rx="0.4" fill="currentColor" opacity="0.6" />
+                  <rect x="11" y="4.5" width="2" height="2" rx="0.4" fill="currentColor" opacity="0.6" />
+                  <rect x="11" y="7.5" width="2" height="2" rx="0.4" fill="currentColor" opacity="0.6" />
+                  <polygon points="5.5,4.8 9,7 5.5,9.2" fill="currentColor" opacity="0.75" />
+                </svg>
+                View Gallery
+              </motion.a>
             </div>
           </motion.div>
 
-          {/* stat strip */}
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, duration: 0.7 }}
             style={{ marginTop: 64, display: "flex", gap: 48, flexWrap: "wrap" }} className="stat-row">
             {[["4","Combined Technologies"],["FDA","Approved Device"],["90–120","Days Full Collagen Response"],["0","Surgery Required"]].map(([n, l]) => (
@@ -439,6 +580,87 @@ export default function TShapePage() {
                 </div>
               </motion.div>
             </In>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* ── VIDEO GALLERY ───────────────────────────────── */}
+      <section id="videos">
+        <motion.div animate={{ background: T.bgAlt, borderColor: T.border }} style={{ borderTop: "1px solid", borderBottom: "1px solid" }} transition={{ duration: 0.4 }}>
+          <div className="pad" style={{ padding: "120px 44px", maxWidth: 1360, margin: "0 auto" }}>
+            <In>
+              <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 24, marginBottom: 52 }}>
+                <div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
+                    <div style={{ height: 1, width: 28, background: T.gold }} />
+                    <span style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.gold, fontWeight: 500 }}>Video Gallery</span>
+                  </div>
+                  <h2 className="disp" style={{ fontSize: "clamp(32px,4vw,56px)", fontWeight: 400, lineHeight: 1.1, color: T.ink }}>
+                    See it in <em style={{ color: T.gold }}>action.</em>
+                  </h2>
+                </div>
+                <div style={{ display: "flex", gap: 6, alignSelf: "flex-end", paddingBottom: 6 }}>
+                  {[["en", "English"], ["es", "Español"]].map(([lang, label]) => (
+                    <motion.button key={lang} onClick={() => setVideoLang(lang)}
+                      animate={{
+                        background: videoLang === lang ? T.gold : T.bgCard,
+                        color: videoLang === lang ? "#fff" : T.inkMid,
+                        borderColor: videoLang === lang ? T.gold : T.border,
+                      }}
+                      transition={{ duration: 0.2 }}
+                      style={{ border: "1px solid", borderRadius: 50, padding: "8px 20px", cursor: "pointer", fontSize: 11, letterSpacing: "0.12em", fontWeight: 600 }}>
+                      {label}
+                    </motion.button>
+                  ))}
+                </div>
+              </div>
+            </In>
+
+            <AnimatePresence mode="wait">
+              <motion.div key={videoLang}
+                initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.3 }}>
+                <div style={{ marginBottom: 20 }}>
+                  <In>
+                    <motion.div
+                      whileHover={{ boxShadow: `0 24px 72px ${T.gold}28` }}
+                      transition={{ duration: 0.25 }}
+                      style={{ border: `1px solid ${T.border}`, borderRadius: 24, overflow: "hidden", background: "#000", position: "relative" }}>
+                      <video
+                        src={featuredVideo.src}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block" }}
+                      />
+                      <div style={{
+                        position: "absolute", bottom: 0, left: 0, right: 0,
+                        background: "linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%)",
+                        padding: "48px 28px 24px",
+                        pointerEvents: "none",
+                      }}>
+                        <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: T.gold, borderRadius: 50, padding: "4px 13px", marginBottom: 10 }}>
+                          <span style={{ fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: "#fff", fontWeight: 700 }}>{featuredVideo.tag}</span>
+                        </div>
+                        <div style={{ fontSize: 18, fontWeight: 600, color: "#fff", lineHeight: 1.3 }}>{featuredVideo.title}</div>
+                        <div style={{ fontSize: 13, color: "rgba(255,255,255,0.7)", marginTop: 4 }}>{featuredVideo.desc}</div>
+                      </div>
+                    </motion.div>
+                  </In>
+                </div>
+
+                <div className="video-grid" style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
+                  gap: 16,
+                  alignItems: "start",
+                }}>
+                  {gridVideos.map((video, i) => (
+                    <VideoCard key={video.src} video={video} T={T} d={i * 0.06} />
+                  ))}
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </motion.div>
       </section>
