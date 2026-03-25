@@ -15,9 +15,9 @@ export const THEMES = {
     surface:     "#FFFCF4",
     border:      "#D9CDB0",
     borderSub:   "#E8DFC8",
-    ink:         "#1C1812",
-    inkMid:      "#4A3F2C",
-    inkMuted:    "#5A4E3A",
+    ink:         "#080604",
+    inkMid:      "#18120B",
+    inkMuted:    "#2A2218",
     gold:        "#A87C20",
     goldHov:     "#C49535",
     goldPale:    "#F0E0B0",
@@ -80,8 +80,35 @@ export function MoonIcon() {
 // ─── NAV ──────────────────────────────────────────────────────────────────────
 export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, backLink }) {
   const [navOpen, setNavOpen] = useState(false);
+  const [viewportWidth, setViewportWidth] = useState(1280);
   const T = THEMES[theme];
   const closeNav = () => setTimeout(() => setNavOpen(false), 100);
+
+  useEffect(() => {
+    const syncViewportWidth = () => {
+      const nextWidth = window.innerWidth;
+      setViewportWidth(nextWidth);
+      if (nextWidth > 1180) {
+        setNavOpen(false);
+      }
+    };
+    syncViewportWidth();
+    window.addEventListener("resize", syncViewportWidth);
+    return () => window.removeEventListener("resize", syncViewportWidth);
+  }, []);
+
+  const isTabletNav = viewportWidth <= 1180;
+  const isMobileNav = viewportWidth <= 760;
+  const isCompactNav = viewportWidth <= 560;
+  const navHeight = isMobileNav ? 58 : 66;
+  const navPaddingX = isCompactNav ? 14 : isMobileNav ? 18 : isTabletNav ? 24 : 40;
+  const navGap = isCompactNav ? 8 : 10;
+  const showDesktopLinks = !isTabletNav;
+  const showHamburger = isTabletNav;
+  const showBackButton = !!backLink && !isMobileNav;
+  const showPhoneButton = !isTabletNav;
+  const showThemeLabel = !isCompactNav;
+  const showLogoSubtitle = !isCompactNav;
 
   return (
     <motion.nav
@@ -89,22 +116,24 @@ export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, back
       transition={{ duration: 0.4 }}
       style={{ position: "fixed", top: 0, insetInline: 0, zIndex: 100, borderBottom: "1px solid", backdropFilter: "blur(20px)" }}
     >
-      <div style={{ maxWidth: 1360, margin: "0 auto", padding: "0 40px", height: 66, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+      <div style={{ maxWidth: 1360, margin: "0 auto", padding: `0 ${navPaddingX}px`, height: navHeight, display: "flex", alignItems: "center", justifyContent: "space-between", gap: navGap }}>
 
         {/* ── Logo ── */}
-        <Link href="/" style={{ display: "flex", alignItems: "center", gap: 14, textDecoration: "none" }}>
-          <div style={{ width: 44, height: 44, borderRadius: 12, background: T.gold, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-            <span className="disp" style={{ color: "#fff", fontSize: 22, fontWeight: 500, lineHeight: 1 }}>G</span>
+        <Link href="/" style={{ display: "flex", alignItems: "center", gap: isCompactNav ? 10 : 14, textDecoration: "none", minWidth: 0, flexShrink: 1 }}>
+          <div style={{ width: isCompactNav ? 38 : 44, height: isCompactNav ? 38 : 44, borderRadius: isCompactNav ? 10 : 12, background: T.gold, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+            <span className="disp" style={{ color: "#fff", fontSize: isCompactNav ? 19 : 22, fontWeight: 500, lineHeight: 1 }}>G</span>
           </div>
-          <div style={{ width: 1, height: 32, background: T.border, margin: "0 2px" }} />
-          <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <div className="disp" style={{ fontSize: 16, letterSpacing: "0.01em", color: T.ink }}>Gold Care</div>
-            <div style={{ fontSize: 10, letterSpacing: "0.18em", color: T.inkMuted, textTransform: "uppercase" }}>{logoSubtitle}</div>
+          <div style={{ width: 1, height: isCompactNav ? 26 : 32, background: T.border, margin: "0 2px", flexShrink: 0 }} />
+          <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
+            <div className="disp" style={{ fontSize: isCompactNav ? 15 : 16, letterSpacing: "0.01em", color: T.ink, whiteSpace: "nowrap" }}>Gold Care</div>
+            {showLogoSubtitle && (
+              <div style={{ fontSize: 10, letterSpacing: "0.18em", color: T.inkMuted, textTransform: "uppercase", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{logoSubtitle}</div>
+            )}
           </div>
         </Link>
 
         {/* ── Desktop links ── */}
-        <div className="nav-desk" style={{ alignItems: "center", gap: 36 }}>
+        <div className="nav-desk" style={{ alignItems: "center", gap: 36, display: showDesktopLinks ? "flex" : "none" }}>
           {navLinks.map(n => (
             <a key={n} href={`#${n.toLowerCase()}`}
               style={{ fontSize: 13, letterSpacing: "0.14em", fontWeight: "500", textTransform: "uppercase", color: T.inkMid, transition: "color .2s" }}
@@ -115,7 +144,7 @@ export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, back
         </div>
 
         {/* ── Right actions ── */}
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: navGap, flexShrink: 0 }}>
 
           {/* Theme toggle */}
           <motion.button
@@ -123,27 +152,28 @@ export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, back
             whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.94 }}
             animate={{ background: T.bgAlt, color: T.inkMid, borderColor: T.border }}
             transition={{ duration: 0.35 }}
-            style={{ border: "1px solid", borderRadius: 40, padding: "8px 14px", cursor: "pointer", display: "flex", alignItems: "center", gap: 7, fontSize: 11 }}
+            style={{ border: "1px solid", borderRadius: 40, padding: isCompactNav ? "8px 10px" : "8px 14px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: showThemeLabel ? 7 : 0, fontSize: 11, minWidth: isCompactNav ? 38 : "auto" }}
           >
             <AnimatePresence mode="wait">
               <motion.span key={theme} initial={{ opacity: 0, rotate: -20 }} animate={{ opacity: 1, rotate: 0 }} exit={{ opacity: 0, rotate: 20 }} transition={{ duration: 0.2 }}>
                 {theme === "light" ? <MoonIcon /> : <SunIcon />}
               </motion.span>
             </AnimatePresence>
-            <span style={{ letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 500 }}>
-              {theme === "light" ? "Dark" : "Light"}
-            </span>
+            {showThemeLabel && (
+              <span style={{ letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 500 }}>
+                {theme === "light" ? "Dark" : "Light"}
+              </span>
+            )}
           </motion.button>
 
           {/* Optional back link (T-Shape page) */}
-          {backLink && (
+          {showBackButton && (
             <motion.a
               href={backLink.href}
               whileHover={{ scale: 1.04 }}
-              className="nav-desk"
               animate={{ borderColor: T.border, color: T.inkMid }}
               transition={{ duration: 0.35 }}
-              style={{ border: "1px solid", padding: "9px 18px", borderRadius: 40, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 500, display: "flex", alignItems: "center", gap: 6, transition: "border-color .2s, color .2s" }}
+              style={{ border: "1px solid", padding: isTabletNav ? "9px 14px" : "9px 18px", borderRadius: 40, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 500, display: "flex", alignItems: "center", gap: 6, transition: "border-color .2s, color .2s" }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = T.gold; e.currentTarget.style.color = T.gold; }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = T.border; e.currentTarget.style.color = T.inkMid; }}
             >
@@ -152,35 +182,42 @@ export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, back
           )}
 
           {/* Phone CTA */}
-          <motion.a
-            href="tel:8183322233"
-            whileHover={{ scale: 1.04 }}
-            className="nav-desk"
-            animate={{ background: T.gold }}
-            transition={{ duration: 0.35 }}
-            style={{ color: "#fff", padding: "9px 22px", borderRadius: 40, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 700, display: "flex" }}
-          >
-            (818) 332-2233
-          </motion.a>
+          {showPhoneButton && (
+            <motion.a
+              href="tel:8183322233"
+              whileHover={{ scale: 1.04 }}
+              animate={{ background: T.gold }}
+              transition={{ duration: 0.35 }}
+              style={{ color: "#fff", padding: "9px 22px", borderRadius: 40, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 700, display: "flex" }}
+            >
+              (818) 332-2233
+            </motion.a>
+          )}
 
         {/* Hamburger */}
-        <button
-          className="nav-mob"
-          onClick={() => setNavOpen(v => !v)}
-          style={{
-            background: "none",
-            border: `1px solid ${T.border}`,
-            borderRadius: 8,
-            padding: "9px 12px",
-            cursor: "pointer",
-            flexDirection: "column",
-            gap: 5,
-            alignItems: "center"
-          }}
-        >
-          <span style={{ display: "block", width: 20, height: 1.5, background: T.ink, borderRadius: 2 }} />
-          <span style={{ display: "block", width: 20, height: 1.5, background: T.ink, borderRadius: 2 }} />
-        </button>
+        {showHamburger && (
+          <button
+            className="nav-mob"
+            onClick={() => setNavOpen(v => !v)}
+            aria-label={navOpen ? "Close menu" : "Open menu"}
+            style={{
+              background: "none",
+              border: `1px solid ${T.border}`,
+              borderRadius: 10,
+              padding: isCompactNav ? "8px 10px" : "9px 12px",
+              cursor: "pointer",
+              display: "flex",
+              flexDirection: "column",
+              gap: 5,
+              alignItems: "center",
+              justifyContent: "center",
+              minWidth: isCompactNav ? 40 : 46
+            }}
+          >
+            <span style={{ display: "block", width: 20, height: 1.5, background: T.ink, borderRadius: 2 }} />
+            <span style={{ display: "block", width: 20, height: 1.5, background: T.ink, borderRadius: 2 }} />
+          </button>
+        )}
         </div>
       </div>
 
@@ -195,10 +232,10 @@ export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, back
               overflow: "hidden",
               borderTop: `1px solid ${T.border}`,
               background: T.bg,
-              padding: "24px 32px",
+              padding: isCompactNav ? "20px 16px" : "24px 24px",
               display: "flex",
               flexDirection: "column",
-              gap: 20
+              gap: 18
             }}
           >
             {navLinks.map(n => (
@@ -208,6 +245,15 @@ export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, back
             ))}
             <a href="tel:8183322233" onClick={closeNav}
               style={{ color: T.gold, fontWeight: 700 }}>(818) 332-2233</a>
+            <button
+              onClick={() => {
+                onToggleTheme();
+                closeNav();
+              }}
+              style={{ background: "none", border: "none", padding: 0, color: T.inkMuted, fontSize: 13, letterSpacing: "0.13em", textTransform: "uppercase", textAlign: "left", cursor: "pointer" }}
+            >
+              {theme === "light" ? "Dark Mode" : "Light Mode"}
+            </button>
             {backLink && (
               <Link href={backLink.href} onClick={closeNav}
                 style={{ fontSize: 13, letterSpacing: "0.13em", textTransform: "uppercase", color: T.inkMuted }}>

@@ -70,60 +70,40 @@ const CONSULTATION_STEPS = [
 // ─── VIDEO DATA ───────────────────────────────────────────────────────────────
 const VIDEOS_EN = [
   {
-    src: "/videos/t-shape-ad.mp4",
-    title: "T‑Shape 2 — Official Ad",
-    desc: "Full feature overview of the T‑Shape 2 system.",
+    src: "/T-Shape-Ad-Video.mp4",
+    title: "T?Shape 2 ? Official Ad",
+    desc: "Full feature overview of the T?Shape 2 system.",
     tag: "Featured",
-    aspect: "16/9",
   },
   {
-    src: "/videos/meet-the-tshape.mp4",
-    title: "Meet the T‑Shape 2",
-    desc: "Introducing the technology behind the treatment.",
+    src: "/This-is-going-viral-1-1.mov",
+    title: "This Is Going Viral",
+    desc: "A short-form promo clip highlighting the treatment experience.",
     tag: "Overview",
-    aspect: "9/16",
   },
   {
-    src: "/videos/cant-lose-fat.mp4",
-    title: "Can't Lose Fat?",
-    desc: "Why diet alone isn't always enough — and how T‑Shape helps.",
-    tag: "Education",
-    aspect: "9/16",
-  },
-  {
-    src: "/videos/who-has-time.mp4",
-    title: "Who Has Time?",
-    desc: "Fast, effective sessions that fit your schedule.",
-    tag: "Lifestyle",
-    aspect: "9/16",
-  },
-  {
-    src: "/videos/cellulite-ad.mp4",
-    title: "Cellulite — Real Results",
+    src: "/T-Shape2_CelluliteAd_hook-3.mp4",
+    title: "Cellulite ? Real Results",
     desc: "Before-and-after focused cellulite reduction showcase.",
     tag: "Results",
-    aspect: "9/16",
   },
 ];
 
 const VIDEOS_ES = [
   {
-    src: "/videos/cellulite-ad-es.mp4",
-    title: "Celulitis — Resultados Reales",
-    desc: "Demostración de reducción de celulitis antes y después.",
+    src: "/NOVA93_ARTEMIS01_CelluliteAd_SPANISH_A.mp4",
+    title: "Celulitis ? Resultados Reales",
+    desc: "Demostraci?n de reducci?n de celulitis antes y despu?s.",
     tag: "Resultados",
-    aspect: "9/16",
   },
   {
-    src: "/videos/meet-the-tshape-es.mp4",
-    title: "Conoce el T‑Shape 2",
-    desc: "Presentamos la tecnología detrás del tratamiento.",
-    tag: "Introducción",
-    aspect: "9/16",
+    src: "/NOVA93_ARTEMIS03_B2C_C_SPANISH.mp4",
+    title: "Conoce el T?Shape 2",
+    desc: "Presentamos la tecnolog?a detr?s del tratamiento.",
+    tag: "Introducci?n",
   },
 ];
 
-// ─── VIDEO CARD ───────────────────────────────────────────────────────────────
 function VideoCard({ video, T, d = 0 }) {
   return (
     <In d={d}>
@@ -143,7 +123,6 @@ function VideoCard({ video, T, d = 0 }) {
         <div style={{
           position: "relative",
           background: "#000",
-          aspectRatio: video.aspect,
           width: "100%",
           flexShrink: 0,
         }}>
@@ -152,7 +131,7 @@ function VideoCard({ video, T, d = 0 }) {
             controls
             playsInline
             preload="metadata"
-            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+            style={{ width: "100%", height: "auto", display: "block" }}
           />
           <div style={{
             position: "absolute", top: 12, left: 12,
@@ -186,7 +165,6 @@ export default function TShapePage() {
   const titleOp = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
 
   const activeVideos = videoLang === "en" ? VIDEOS_EN : VIDEOS_ES;
-  const [featuredVideo, ...gridVideos] = activeVideos;
 
   return (
     <motion.div style={{ background: T.bg, color: T.ink, transition: "background 0.3s ease, color 0.3s ease" }}>
@@ -620,42 +598,13 @@ export default function TShapePage() {
               <motion.div key={videoLang}
                 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.3 }}>
-                <div style={{ marginBottom: 20 }}>
-                  <In>
-                    <motion.div
-                      whileHover={{ boxShadow: `0 24px 72px ${T.gold}28` }}
-                      transition={{ duration: 0.25 }}
-                      style={{ border: `1px solid ${T.border}`, borderRadius: 24, overflow: "hidden", background: "#000", position: "relative" }}>
-                      <video
-                        src={featuredVideo.src}
-                        controls
-                        playsInline
-                        preload="metadata"
-                        style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block" }}
-                      />
-                      <div style={{
-                        position: "absolute", bottom: 0, left: 0, right: 0,
-                        background: "linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%)",
-                        padding: "48px 28px 24px",
-                        pointerEvents: "none",
-                      }}>
-                        <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: T.gold, borderRadius: 50, padding: "4px 13px", marginBottom: 10 }}>
-                          <span style={{ fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: "#fff", fontWeight: 700 }}>{featuredVideo.tag}</span>
-                        </div>
-                        <div style={{ fontSize: 18, fontWeight: 600, color: "#fff", lineHeight: 1.3 }}>{featuredVideo.title}</div>
-                        <div style={{ fontSize: 13, color: "rgba(255,255,255,0.7)", marginTop: 4 }}>{featuredVideo.desc}</div>
-                      </div>
-                    </motion.div>
-                  </In>
-                </div>
-
                 <div className="video-grid" style={{
                   display: "grid",
                   gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
                   gap: 16,
                   alignItems: "start",
                 }}>
-                  {gridVideos.map((video, i) => (
+                  {activeVideos.map((video, i) => (
                     <VideoCard key={video.src} video={video} T={T} d={i * 0.06} />
                   ))}
                 </div>

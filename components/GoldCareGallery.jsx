@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import Image from "next/image";
 import { GoldCareNav, GoldCareFooter, THEMES, useTheme } from "./GoldCareHeaderFooter";
 
 function useInV() { const r = useRef(null); const v = useInView(r, { once: true, margin: "-60px" }); return [r, v]; }
@@ -19,63 +20,91 @@ function In({ children, d = 0, y = 28, x = 0 }) {
 const MEDIA = [
   {
     type: "video",
-    src: null, // swap: "/videos/NOVA93_ARTEMIS01_CelluliteAd_SPANISH_A.mp4"
-    poster: null,
+    src: "/NOVA93_ARTEMIS01_CelluliteAd_SPANISH_A.mp4",
+    poster: "/image (1).png",
     label: "Cellulite Treatment",
     sublabel: "NOVA93 · ARTEMIS01 · Spanish",
     span: "wide",
   },
   {
     type: "video",
-    src: null, // swap: "/videos/NOVA93_ARTEMIS03_B2C_C_SPANISH.mp4"
-    poster: null,
+    src: "/NOVA93_ARTEMIS03_B2C_C_SPANISH.mp4",
+    poster: "/image (2).png",
     label: "Body Contouring",
     sublabel: "NOVA93 · ARTEMIS03 · Spanish",
     span: "tall",
   },
   {
     type: "image",
-    src: null, // swap: "/images/treatment-room.jpg"
+    src: "/image (1).png",
     label: "Treatment Room",
     span: "sq",
   },
   {
     type: "image",
-    src: null,
+    src: "/image.png",
     label: "T‑Shape 2 Device",
     span: "sq",
   },
   {
     type: "image",
-    src: null,
+    src: "/image (2).png",
     label: "Consultation Suite",
     span: "wide",
   },
   {
     type: "image",
-    src: null,
+    src: "/image (3).png",
     label: "Reception",
     span: "sq",
   },
   {
     type: "image",
-    src: null,
+    src: "/image (4).png",
     label: "Lab & Diagnostics",
     span: "sq",
   },
   {
     type: "image",
-    src: null,
+    src: "/image (5).png",
     label: "Wellness Suite",
     span: "sq",
   },
   {
     type: "image",
-    src: null,
+    src: "/image (6).png",
     label: "EKG Testing",
     span: "sq",
   },
+  {
+    type: "image",
+    src: "/image (7).png",
+    label: "Patient Care",
+    span: "wide",
+  },
+  {
+    type: "image",
+    src: "/image (8).png",
+    label: "Clinic Details",
+    span: "sq",
+  },
+  {
+    type: "video",
+    src: "/T-Shape-Ad-Video.mp4",
+    poster: "/image (3).png",
+    label: "T-Shape Ad",
+    sublabel: "Featured",
+    span: "sq",
+  },
 ];
+
+function getSlotSpanStyle(span) {
+  return {
+    gridRow: span === "tall" ? "span 2" : "span 1",
+    gridColumn: span === "wide" ? "span 2" : "span 1",
+    height: "100%",
+  };
+}
  
 // ── VIDEO PLACEHOLDER ────────────────────────────────────────────────────────
 function VideoSlot({ item, T, index }) {
@@ -91,11 +120,10 @@ function VideoSlot({ item, T, index }) {
         borderRadius: 20,
         overflow: "hidden",
         position: "relative",
-        gridRow: item.span === "tall" ? "span 2" : "span 1",
-        gridColumn: item.span === "wide" ? "span 2" : "span 1",
         background: T.bgCard,
         border: `1px solid ${T.border}`,
-        minHeight: item.span === "tall" ? 420 : 200,
+        minHeight: item.span === "tall" ? 456 : 220,
+        height: "100%",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -157,7 +185,7 @@ function VideoSlot({ item, T, index }) {
                 </div>
               )}
               <div style={{ fontSize: 10, color: T.inkMuted, marginTop: 6, letterSpacing: "0.12em", textTransform: "uppercase" }}>
-                Video · Coming Soon
+                Video Preview
               </div>
             </div>
           </div>
@@ -177,21 +205,22 @@ function ImageSlot({ item, T, index }) {
         borderRadius: 20,
         overflow: "hidden",
         position: "relative",
-        gridRow: item.span === "tall" ? "span 2" : "span 1",
-        gridColumn: item.span === "wide" ? "span 2" : "span 1",
         background: T.bgCard,
         border: `1px solid ${T.border}`,
-        minHeight: 200,
+        minHeight: item.span === "tall" ? 456 : 220,
+        height: "100%",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
       }}
     >
       {item.src ? (
-        <img
+        <Image
           src={item.src}
           alt={item.label}
-          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          fill
+          sizes="(max-width: 520px) 100vw, (max-width: 860px) 50vw, 33vw"
+          style={{ objectFit: "cover", display: "block" }}
         />
       ) : (
         <>
@@ -218,7 +247,7 @@ function ImageSlot({ item, T, index }) {
             </div>
             <div>
               <div style={{ fontSize: 12, fontWeight: 600, color: T.inkMuted, letterSpacing: "0.08em" }}>{item.label}</div>
-              <div style={{ fontSize: 10, color: T.gold, letterSpacing: "0.18em", textTransform: "uppercase", marginTop: 4, opacity: 0.7 }}>Photo coming soon</div>
+              <div style={{ fontSize: 10, color: T.gold, letterSpacing: "0.18em", textTransform: "uppercase", marginTop: 4, opacity: 0.7 }}>Gallery Image</div>
             </div>
           </div>
         </>
@@ -316,12 +345,12 @@ export default function GalleryPage() {
 
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85, duration: 0.7 }}
             style={{ fontSize: 15, lineHeight: 1.9, color: T.inkMuted, maxWidth: 460, fontWeight: 300, marginTop: 32 }}>
-            Photos of our Glendale facility, treatment rooms, and equipment coming soon.
+            A quick look at our Glendale facility, treatment spaces, and featured T-Shape media.
           </motion.p>
         </div>
       </section>
 
-      {/* ── COMING SOON BANNER ── */}
+      {/* ── GALLERY INTRO ── */}
       <section>
         <motion.div animate={{ background: T.bgAlt, borderColor: T.border }}
           style={{ borderTop: `1px solid`, borderBottom: `1px solid` }} transition={{ duration: 0.4 }}>
@@ -339,12 +368,12 @@ export default function GalleryPage() {
                     <div style={{ position: "absolute", inset: 8, borderRadius: "50%", background: T.gold }} />
                   </div>
                   <div>
-                    <div style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.gold, fontWeight: 600, marginBottom: 5 }}>Coming Soon</div>
-                    <div className="disp" style={{ fontSize: 22, color: T.ink, lineHeight: 1.2 }}>Gallery is being prepared</div>
+                    <div style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.gold, fontWeight: 600, marginBottom: 5 }}>Now Showing</div>
+                    <div className="disp" style={{ fontSize: 22, color: T.ink, lineHeight: 1.2 }}>Browse the clinic gallery</div>
                   </div>
                 </div>
                 <p style={{ fontSize: 14, lineHeight: 1.8, color: T.inkMuted, maxWidth: 400, fontWeight: 300 }}>
-                  We&apos;re putting together a photo tour of our Glendale office. Check back soon — or call us to schedule an in-person visit.
+                  Explore recent photos and promo clips from the Glendale office, or call to schedule an in-person visit.
                 </p>
                 <motion.a href="tel:8183322233" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
                   style={{ background: T.gold, color: "#fff", padding: "13px 32px", borderRadius: 50, fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, whiteSpace: "nowrap" }}>
@@ -370,14 +399,17 @@ export default function GalleryPage() {
                 gridTemplateColumns: "repeat(3, 1fr)",
                 gap: 16,
                 gridAutoRows: "220px",
+                alignItems: "stretch",
               }}
             >
               {MEDIA.map((item, i) => (
                 <In key={i} d={i * 0.05}>
-                  {item.type === "video"
-                    ? <VideoSlot item={item} T={T} index={i} />
-                    : <ImageSlot item={item} T={T} index={i} />
-                  }
+                  <div style={getSlotSpanStyle(item.span)}>
+                    {item.type === "video"
+                      ? <VideoSlot item={item} T={T} index={i} />
+                      : <ImageSlot item={item} T={T} index={i} />
+                    }
+                  </div>
                 </In>
               ))}
             </div>

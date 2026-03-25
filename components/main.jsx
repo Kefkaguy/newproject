@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState, useEffect, useCallback } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 import { GoldCareNav, GoldCareFooter, THEMES, useTheme } from "./GoldCareHeaderFooter";
 
 // ─── UTIL ─────────────────────────────────────────────────────────────────────
@@ -113,7 +114,7 @@ function ServicesAccordion({ T }) {
             {/* ── Row header — click to toggle ── */}
             <motion.button
               onClick={() => toggle(i)}
-              animate={{ background: isOpen ? T.goldPale : "transparent" }}
+              animate={{ background: isOpen ? T.goldPale : "rgba(0, 0, 0, 0)" }}
               transition={{ duration: 0.2 }}
               style={{
                 width: "100%", display: "flex", alignItems: "center",
@@ -324,8 +325,14 @@ function HeroSlide2({ T, isActive }) {
               <div style={{ position: "absolute", inset: -20, background: `radial-gradient(ellipse at 50% 50%, ${T.gold}28, transparent 70%)`, pointerEvents: "none" }} />
               <div style={{ border: `1px solid ${T.gold}`, borderRadius: 28, overflow: "hidden", boxShadow: `0 24px 64px ${T.gold}22` }}>
                 <div style={{ position: "relative" }}>
-                  <img src="/image.png" alt="T-Shape 2 body contouring machine"
-                    style={{ width: "100%", height: 520, objectFit: "cover", objectPosition: "center top", display: "block" }} />
+                  <Image
+                    src="/image.png"
+                    alt="T-Shape 2 body contouring machine"
+                    width={1200}
+                    height={520}
+                    sizes="(max-width: 860px) 100vw, 50vw"
+                    style={{ width: "100%", height: 520, objectFit: "cover", objectPosition: "center top", display: "block" }}
+                  />
                   <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 100, background: `linear-gradient(to top, ${T.gold}22, transparent)`, pointerEvents: "none" }} />
                   <div style={{ position: "absolute", top: 18, right: 18, background: T.gold, borderRadius: 50, padding: "7px 16px", fontSize: 8, letterSpacing: "0.22em", textTransform: "uppercase", color: "#fff", fontWeight: 700 }}>
                     Non-Invasive
@@ -708,6 +715,3 @@ export default function GoldCare() {
     </motion.div>
   );
 }
-
-//TODO MAKE IT A DROPDOWN REMOVE THE BOXES elevatehealthgroup.com
-//TODO add from the website high cholesterol/cancer screening/trizepatide subscription/adultphysical exam/ adult urgent care/ekg testing/covid 19 testing/
