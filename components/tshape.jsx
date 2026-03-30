@@ -104,7 +104,29 @@ const VIDEOS_ES = [
   },
 ];
 
+const HERO_VIMEO_EMBED = "https://player.vimeo.com/video/927178118?title=0&byline=0&portrait=0";
 const IMAGE_GALLERY_SECTIONS = galleryContent.pictures;
+
+function formatGalleryLabelFromSrc(src) {
+  const fileName = src.split("/").pop() ?? src;
+  const withoutExt = fileName.replace(/\.[^.]+$/, "");
+  return withoutExt.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function normalizeGalleryItem(item, sectionBadge) {
+  if (typeof item === "string") {
+    return {
+      src: item,
+      label: formatGalleryLabelFromSrc(item),
+      category: sectionBadge,
+    };
+  }
+
+  return {
+    ...item,
+    category: item.category ?? sectionBadge,
+  };
+}
 
 function VideoCard({ video, T, d = 0 }) {
   return (
@@ -221,6 +243,7 @@ export default function TShapePage() {
           .nav-desk{display:none!important}
           .nav-mob{display:flex!important}
           .hero-title{font-size:clamp(42px,11vw,80px)!important}
+          .hero-two-col{grid-template-columns:1fr!important;gap:32px!important}
           .pad{padding:80px 24px!important}
           .two-col{grid-template-columns:1fr!important;gap:48px!important}
           .three-col{grid-template-columns:1fr!important}
@@ -286,6 +309,8 @@ export default function TShapePage() {
         </motion.div>
 
         <motion.div style={{ position: "relative", zIndex: 2, maxWidth: 1360, width: "100%", padding: "80px 44px 60px", margin: "0 auto" }}>
+          <div className="hero-two-col" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.05fr) minmax(320px, 0.95fr)", gap: 40, alignItems: "center" }}>
+            <div>
           <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, duration: 0.6 }}
             style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 28 }}>
             <div style={{ height: 1, width: 32, background: T.gold }} />
@@ -357,6 +382,31 @@ export default function TShapePage() {
               </motion.a>
             </div>
           </motion.div>
+
+            </div>
+
+            <In d={0.35}>
+              <div style={{ border: `1px solid ${T.border}`, background: T.bgCard, borderRadius: 28, overflow: "hidden", boxShadow: `0 24px 80px ${T.gold}15` }}>
+                <div style={{ padding: "18px 20px", borderBottom: `1px solid ${T.border}` }}>
+                  <div style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: T.gold, fontWeight: 700, marginBottom: 8 }}>
+                    Featured Video
+                  </div>
+                  <div className="disp" style={{ fontSize: 28, color: T.ink, lineHeight: 1.1 }}>
+                    T-Shape 2 in motion.
+                  </div>
+                </div>
+                <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 10", background: "#000" }}>
+                  <iframe
+                    src={HERO_VIMEO_EMBED}
+                    title="T-Shape 2 Vimeo Video"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
+                  />
+                </div>
+              </div>
+            </In>
+          </div>
 
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, duration: 0.7 }}
             style={{ marginTop: 64, display: "flex", gap: 48, flexWrap: "wrap" }} className="stat-row">
@@ -701,8 +751,8 @@ export default function TShapePage() {
                             }}>
                               {section.items.map((item, itemIndex) => (
                                 <PhotoCard
-                                  key={item.src}
-                                  item={{ ...item, category: section.badge }}
+                                  key={typeof item === "string" ? item : item.src}
+                                  item={normalizeGalleryItem(item, section.badge)}
                                   T={T}
                                   d={itemIndex * 0.03}
                                   onOpen={setSelectedImage}
