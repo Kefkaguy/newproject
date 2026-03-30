@@ -2,12 +2,12 @@
 import { useRef, useState } from "react";
 import {
   motion,
-  useScroll,
-  useTransform,
   useInView,
   AnimatePresence,
 } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
+import galleryContent from "@/data/tshape-gallery.json";
 import { GoldCareNav, GoldCareFooter, THEMES, useTheme } from "./GoldCareHeaderFooter";
 
 // ─── UTIL ─────────────────────────────────────────────────────────────────────
@@ -31,7 +31,7 @@ function In({ children, d = 0, y = 28, x = 0 }) {
 }
 
 // ─── DATA ─────────────────────────────────────────────────────────────────────
-const TSHAPE_NAV = ["Technology", "Treatments", "Consultation", "Results", "Book"];
+const TSHAPE_NAV = ["Technology", "Treatments", "Gallery", "Consultation", "Book"];
 
 const TECHNOLOGIES = [
   { id: "01", name: "Low-Level Laser Therapy",    short: "LLLT",   icon: "◈", desc: "Sculpts and improves metabolism. Inserted in all handpieces for targeted fat reduction and tissue remodeling." },
@@ -71,8 +71,8 @@ const CONSULTATION_STEPS = [
 const VIDEOS_EN = [
   {
     src: "/T-Shape-Ad-Video.mp4",
-    title: "T?Shape 2 ? Official Ad",
-    desc: "Full feature overview of the T?Shape 2 system.",
+    title: "T-Shape 2 - Official Ad",
+    desc: "Full feature overview of the T-Shape 2 system.",
     tag: "Featured",
   },
   {
@@ -83,7 +83,7 @@ const VIDEOS_EN = [
   },
   {
     src: "/T-Shape2_CelluliteAd_hook-3.mp4",
-    title: "Cellulite ? Real Results",
+    title: "Cellulite - Real Results",
     desc: "Before-and-after focused cellulite reduction showcase.",
     tag: "Results",
   },
@@ -92,17 +92,19 @@ const VIDEOS_EN = [
 const VIDEOS_ES = [
   {
     src: "/NOVA93_ARTEMIS01_CelluliteAd_SPANISH_A.mp4",
-    title: "Celulitis ? Resultados Reales",
-    desc: "Demostraci?n de reducci?n de celulitis antes y despu?s.",
+    title: "Cellulitis - Resultados Reales",
+    desc: "Demostracion de reduccion de celulitis antes y despues.",
     tag: "Resultados",
   },
   {
     src: "/NOVA93_ARTEMIS03_B2C_C_SPANISH.mp4",
-    title: "Conoce el T?Shape 2",
-    desc: "Presentamos la tecnolog?a detr?s del tratamiento.",
-    tag: "Introducci?n",
+    title: "Conoce el T-Shape 2",
+    desc: "Presentamos la tecnologia detras del tratamiento.",
+    tag: "Introduccion",
   },
 ];
+
+const IMAGE_GALLERY_SECTIONS = galleryContent.pictures;
 
 function VideoCard({ video, T, d = 0 }) {
   return (
@@ -152,17 +154,54 @@ function VideoCard({ video, T, d = 0 }) {
   );
 }
 
+function PhotoCard({ item, T, d = 0, onOpen }) {
+  return (
+    <In d={d}>
+      <motion.button
+        type="button"
+        onClick={() => onOpen(item)}
+        whileHover={{ y: -4, boxShadow: `0 20px 60px ${T.gold}22` }}
+        whileTap={{ scale: 0.99 }}
+        transition={{ duration: 0.25 }}
+        style={{
+          width: "100%",
+          border: `1px solid ${T.border}`,
+          borderRadius: 20,
+          overflow: "hidden",
+          background: T.bgCard,
+          display: "flex",
+          flexDirection: "column",
+          padding: 0,
+          cursor: "pointer",
+        }}
+      >
+        <div style={{ position: "relative", width: "100%", aspectRatio: "4 / 3", background: "#000" }}>
+          <Image src={item.src} alt={item.label} fill sizes="(max-width: 860px) 50vw, 33vw" style={{ objectFit: "cover" }} />
+        </div>
+        <div style={{ padding: "18px 20px 20px", textAlign: "left" }}>
+          {item.category && (
+            <div style={{ fontSize: 10, color: T.gold, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: 10, fontWeight: 700 }}>
+              {item.category}
+            </div>
+          )}
+          <div style={{ fontSize: 14, fontWeight: 700, color: T.ink, lineHeight: 1.35 }}>{item.label}</div>
+          <div style={{ fontSize: 10, color: T.gold, letterSpacing: "0.18em", textTransform: "uppercase", marginTop: 8, fontWeight: 700 }}>
+            Open Image
+          </div>
+        </div>
+      </motion.button>
+    </In>
+  );
+}
+
 // ─── MAIN PAGE ────────────────────────────────────────────────────────────────
 export default function TShapePage() {
   const [theme, setTheme] = useTheme();
   const [activeHandpiece, setActiveHandpiece] = useState(0);
+  const [mediaTab, setMediaTab] = useState("videos");
   const [videoLang, setVideoLang] = useState("en");
+  const [selectedImage, setSelectedImage] = useState(null);
   const T = THEMES[theme];
-
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const titleY  = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const titleOp = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
 
   const activeVideos = videoLang === "en" ? VIDEOS_EN : VIDEOS_ES;
 
@@ -208,12 +247,13 @@ export default function TShapePage() {
         theme={theme}
         onToggleTheme={() => setTheme(t => t === "light" ? "dark" : "light")}
         navLinks={TSHAPE_NAV}
-        logoSubtitle="T‑Shape 2 Contouring"
-        backLink={{ label: "← Main Site", href: "/" }}
+        logoTitle="T-Shape"
+        logoSubtitle="Body Contouring"
+        hideLogoBadge
       />
 
       {/* ── HERO ────────────────────────────────────────── */}
-      <section ref={heroRef} style={{ minHeight: "100svh", position: "relative", display: "flex", alignItems: "center", overflow: "hidden", paddingTop: 66 }}>
+      <section style={{ minHeight: "100svh", position: "relative", display: "flex", alignItems: "center", overflow: "hidden", paddingTop: 66 }}>
         <motion.div animate={{ opacity: theme === "light" ? 1 : 0.3 }} transition={{ duration: 0.5 }}
           style={{ position: "absolute", inset: 0, pointerEvents: "none",
             background: `radial-gradient(ellipse 70% 60% at 70% 35%, ${T.goldPale}, transparent 65%), radial-gradient(ellipse 40% 50% at 0% 90%, ${T.goldPale}88, transparent)` }} />
@@ -245,7 +285,7 @@ export default function TShapePage() {
           <span style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.inkMuted }}>Gold Care · Glendale, CA</span>
         </motion.div>
 
-        <motion.div style={{ y: titleY, opacity: titleOp, position: "relative", zIndex: 2, maxWidth: 1360, width: "100%", padding: "80px 44px 60px", margin: "0 auto" }}>
+        <motion.div style={{ position: "relative", zIndex: 2, maxWidth: 1360, width: "100%", padding: "80px 44px 60px", margin: "0 auto" }}>
           <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, duration: 0.6 }}
             style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 28 }}>
             <div style={{ height: 1, width: 32, background: T.gold }} />
@@ -272,7 +312,7 @@ export default function TShapePage() {
 
             {/* ── HERO CTA BUTTONS ── */}
             <div className="hero-btns" style={{ display: "flex", gap: 12, flexShrink: 0, flexWrap: "wrap" }}>
-              <motion.a href="#videos" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
+              <motion.a href="#gallery" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
                 style={{ background: T.gold, color: "#fff", padding: "14px 34px", borderRadius: 50, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700 }}>
                 Watch Videos
               </motion.a>
@@ -280,11 +320,11 @@ export default function TShapePage() {
                 style={{ border: `1px solid ${T.border}`, color: T.inkMid, padding: "14px 34px", borderRadius: 50, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 500, transition: "border-color .2s, color .2s" }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = T.gold; e.currentTarget.style.color = T.gold; }}
                 onMouseLeave={e => { e.currentTarget.style.borderColor = T.border; e.currentTarget.style.color = T.inkMid; }}>
-                How It Works ↓
+                How It Works
               </motion.a>
               {/* ── GALLERY BUTTON (new) ── */}
               <motion.a
-                href="/gallery"
+                href="#gallery"
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 style={{
@@ -337,13 +377,13 @@ export default function TShapePage() {
             <In>
               <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
                 <div style={{ height: 1, width: 28, background: T.gold }} />
-                <span style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.gold, fontWeight: 500 }}>Core Technologies</span>
+                <span style={{ fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: T.gold, fontWeight: 700 }}>Core Technologies</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 24, alignItems: "flex-end", marginBottom: 64 }}>
                 <h2 className="disp" style={{ fontSize: "clamp(32px,4vw,56px)", fontWeight: 400, lineHeight: 1.1, color: T.ink, maxWidth: 520 }}>
                   Four modalities. <em style={{ color: T.gold }}>One breakthrough.</em>
                 </h2>
-                <p style={{ fontSize: 14, lineHeight: 1.8, color: T.inkMuted, maxWidth: 300, fontWeight: 300 }}>
+                <p style={{ fontSize: 16, lineHeight: 1.8, color: T.inkMuted, maxWidth: 320, fontWeight: 500 }}>
                   Scientifically proven by Pavia University. Each technology targets a different layer and mechanism for comprehensive results.
                 </p>
               </div>
@@ -358,9 +398,9 @@ export default function TShapePage() {
                     <div style={{ width: 48, height: 48, borderRadius: 14, background: T.goldPale, display: "grid", placeItems: "center", marginBottom: 18, fontSize: 20, color: T.gold }}>
                       {t.icon}
                     </div>
-                    <div style={{ fontSize: 9, letterSpacing: "0.2em", textTransform: "uppercase", color: T.gold, marginBottom: 6 }}>{t.short}</div>
+                    <div style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: T.gold, marginBottom: 8, fontWeight: 700 }}>{t.short}</div>
                     <h3 className="disp" style={{ fontSize: 17, fontWeight: 400, color: T.ink, lineHeight: 1.3, marginBottom: 12 }}>{t.name}</h3>
-                    <p style={{ fontSize: 13, lineHeight: 1.8, color: T.inkMuted, fontWeight: 300, flex: 1 }}>{t.desc}</p>
+                    <p style={{ fontSize: 15, lineHeight: 1.8, color: T.inkMuted, fontWeight: 500, flex: 1 }}>{t.desc}</p>
                     <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 18 }}>
                       <div style={{ width: 1, height: 20, background: T.gold }} />
                       <span className="disp" style={{ fontSize: 11, color: T.gold }}>0{i + 1}</span>
@@ -380,7 +420,7 @@ export default function TShapePage() {
             <In>
               <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
                 <div style={{ height: 1, width: 28, background: T.gold }} />
-                <span style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.gold, fontWeight: 500 }}>Handpieces & Protocols</span>
+                <span style={{ fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: T.gold, fontWeight: 700 }}>Handpieces & Protocols</span>
               </div>
               <h2 className="disp" style={{ fontSize: "clamp(32px,4vw,56px)", fontWeight: 400, lineHeight: 1.1, color: T.ink, marginBottom: 60 }}>
                 The right tool <em style={{ color: T.gold }}>for every area.</em>
@@ -392,7 +432,7 @@ export default function TShapePage() {
                 <motion.button key={i} onClick={() => setActiveHandpiece(i)}
                   animate={{ background: activeHandpiece === i ? T.gold : T.bgCard, color: activeHandpiece === i ? "#fff" : T.inkMid, borderColor: activeHandpiece === i ? T.gold : T.border }}
                   transition={{ duration: 0.2 }}
-                  style={{ border: "1px solid", borderRadius: 50, padding: "9px 20px", cursor: "pointer", fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 600 }}>
+                  style={{ border: "1px solid", borderRadius: 50, padding: "10px 20px", cursor: "pointer", fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 700 }}>
                   {hp.name} {hp.subtitle.includes("Face") ? "· Face" : hp.subtitle.includes("Meso") ? "· Meso" : `· ${i === 0 ? "Roll" : "Body"}`}
                 </motion.button>
               ))}
@@ -407,16 +447,16 @@ export default function TShapePage() {
                 <motion.div animate={{ background: T.bgCard, borderColor: T.border }}
                   style={{ border: "1px solid", borderRadius: 26, padding: "48px 44px", display: "flex", flexDirection: "column" }}>
                   <div style={{ fontSize: 64, color: T.gold, marginBottom: 16, lineHeight: 1 }}>{HANDPIECES[activeHandpiece].icon}</div>
-                  <div style={{ fontSize: 9, letterSpacing: "0.2em", textTransform: "uppercase", color: T.gold, marginBottom: 6 }}>{HANDPIECES[activeHandpiece].subtitle}</div>
+                  <div style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: T.gold, marginBottom: 8, fontWeight: 700 }}>{HANDPIECES[activeHandpiece].subtitle}</div>
                   <h3 className="disp" style={{ fontSize: 36, fontWeight: 400, color: T.ink, lineHeight: 1.1, marginBottom: 20 }}>{HANDPIECES[activeHandpiece].name}</h3>
-                  <p style={{ fontSize: 15, lineHeight: 1.9, color: T.inkMuted, fontWeight: 300, marginBottom: 28 }}>{HANDPIECES[activeHandpiece].desc}</p>
+                  <p style={{ fontSize: 17, lineHeight: 1.9, color: T.inkMuted, fontWeight: 500, marginBottom: 28 }}>{HANDPIECES[activeHandpiece].desc}</p>
                   <div style={{ height: 1, background: T.border, marginBottom: 22 }} />
-                  <div style={{ fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: T.inkMuted, marginBottom: 10 }}>Treatable Areas</div>
-                  <div className="disp" style={{ fontSize: 16, color: T.ink }}>{HANDPIECES[activeHandpiece].areas}</div>
+                  <div style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: T.inkMuted, marginBottom: 10, fontWeight: 700 }}>Treatable Areas</div>
+                  <div className="disp" style={{ fontSize: 18, color: T.ink, fontWeight: 500 }}>{HANDPIECES[activeHandpiece].areas}</div>
                 </motion.div>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                  <div style={{ fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: T.inkMuted, marginBottom: 4 }}>Technologies Used</div>
+                  <div style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: T.inkMuted, marginBottom: 4, fontWeight: 700 }}>Technologies Used</div>
                   {HANDPIECES[activeHandpiece].tech.map((tech, i) => (
                     <motion.div key={tech}
                       initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.08 }}
@@ -424,13 +464,13 @@ export default function TShapePage() {
                       <div style={{ width: 36, height: 36, borderRadius: 10, background: T.goldPale, display: "grid", placeItems: "center", flexShrink: 0 }}>
                         <span style={{ color: T.gold, fontSize: 14 }}>◆</span>
                       </div>
-                      <div style={{ fontSize: 13, fontWeight: 600, color: T.ink }}>{tech}</div>
+                      <div style={{ fontSize: 15, fontWeight: 700, color: T.ink }}>{tech}</div>
                     </motion.div>
                   ))}
                   <motion.div animate={{ borderColor: T.gold }}
                     style={{ border: `1px solid ${T.gold}`, borderRadius: 16, padding: "24px 24px", marginTop: 8, background: T.bgCard }}>
-                    <div style={{ fontSize: 10, letterSpacing: "0.16em", textTransform: "uppercase", color: T.gold, marginBottom: 8 }}>Smart Connectivity</div>
-                    <p style={{ fontSize: 13, lineHeight: 1.7, color: T.inkMuted, fontWeight: 300 }}>
+                    <div style={{ fontSize: 12, letterSpacing: "0.15em", textTransform: "uppercase", color: T.gold, marginBottom: 8, fontWeight: 700 }}>Smart Connectivity</div>
+                    <p style={{ fontSize: 15, lineHeight: 1.75, color: T.inkMuted, fontWeight: 500 }}>
                       Each handpiece is auto-recognised on the 15&quot; touchscreen. The system displays protocol, handpiece sequence, pathway indications, and cosmetic product guidance.
                     </p>
                   </motion.div>
@@ -448,13 +488,13 @@ export default function TShapePage() {
             <In>
               <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
                 <div style={{ height: 1, width: 28, background: T.gold }} />
-                <span style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.gold, fontWeight: 500 }}>Understanding Cellulite</span>
+                <span style={{ fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: T.gold, fontWeight: 700 }}>Understanding Cellulite</span>
               </div>
               <div className="two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "start", marginBottom: 80 }}>
                 <h2 className="disp" style={{ fontSize: "clamp(32px,4vw,56px)", fontWeight: 400, lineHeight: 1.1, color: T.ink }}>
                   Four stages, <em style={{ color: T.gold }}>one solution.</em>
                 </h2>
-                <p style={{ fontSize: 15, lineHeight: 1.9, color: T.inkMuted, fontWeight: 300, paddingTop: 8 }}>
+                <p style={{ fontSize: 17, lineHeight: 1.9, color: T.inkMuted, fontWeight: 500, paddingTop: 8 }}>
                   Cellulite affects an estimated 90% of women. T‑Shape 2 addresses all four stages with targeted protocols — the earlier the stage, the more dramatic the reversal.
                 </p>
               </div>
@@ -468,11 +508,11 @@ export default function TShapePage() {
                     style={{ border: "1px solid", borderRadius: 20, padding: "34px 28px", position: "relative", overflow: "hidden", height: "100%" }}>
                     <div style={{ display: "inline-flex", alignItems: "center", gap: 6, borderRadius: 50, border: `1px solid ${T.gold}55`, padding: "4px 12px", marginBottom: 18 }}>
                       <div style={{ width: 5, height: 5, borderRadius: "50%", background: T.gold, opacity: 0.4 + i * 0.2 }} />
-                      <span style={{ fontSize: 9, letterSpacing: "0.16em", textTransform: "uppercase", color: T.gold }}>{s.severity}</span>
+                      <span style={{ fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: T.gold, fontWeight: 700 }}>{s.severity}</span>
                     </div>
                     <div className="disp" style={{ position: "absolute", right: -4, top: -8, fontSize: 80, color: T.ink, opacity: 0.04, userSelect: "none" }}>{s.n}</div>
                     <h3 className="disp" style={{ fontSize: 17, fontWeight: 400, color: T.ink, lineHeight: 1.3, marginBottom: 12 }}>{s.name}</h3>
-                    <p style={{ fontSize: 13, lineHeight: 1.8, color: T.inkMuted, fontWeight: 300 }}>{s.desc}</p>
+                    <p style={{ fontSize: 15, lineHeight: 1.8, color: T.inkMuted, fontWeight: 500 }}>{s.desc}</p>
                   </motion.div>
                 </In>
               ))}
@@ -482,7 +522,7 @@ export default function TShapePage() {
               <In>
                 <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 44 }}>
                   <div style={{ height: 1, width: 28, background: T.gold }} />
-                  <span style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.gold, fontWeight: 500 }}>The Consultation Process</span>
+                  <span style={{ fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: T.gold, fontWeight: 700 }}>The Consultation Process</span>
                 </div>
               </In>
               <div>
@@ -490,10 +530,10 @@ export default function TShapePage() {
                   <In key={step.n} d={i * 0.08}>
                     <motion.div whileHover={{ x: 6 }} transition={{ duration: 0.2 }}
                       style={{ display: "flex", gap: 36, padding: "24px 0", borderTop: `1px solid ${T.borderSub}`, alignItems: "flex-start" }}>
-                      <span className="disp" style={{ fontSize: 13, color: T.gold, minWidth: 24, paddingTop: 2 }}>{step.n}</span>
+                      <span className="disp" style={{ fontSize: 15, color: T.gold, minWidth: 28, paddingTop: 2 }}>{step.n}</span>
                       <div>
-                        <div style={{ fontSize: 15, fontWeight: 600, color: T.ink, marginBottom: 5 }}>{step.title}</div>
-                        <div style={{ fontSize: 13, color: T.inkMuted, lineHeight: 1.75 }}>{step.desc}</div>
+                        <div style={{ fontSize: 17, fontWeight: 700, color: T.ink, marginBottom: 6 }}>{step.title}</div>
+                        <div style={{ fontSize: 15, color: T.inkMuted, lineHeight: 1.8, fontWeight: 500 }}>{step.desc}</div>
                       </div>
                     </motion.div>
                   </In>
@@ -515,7 +555,7 @@ export default function TShapePage() {
             <In>
               <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
                 <div style={{ height: 1, width: 28, background: T.gold }} />
-                <span style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.gold, fontWeight: 500 }}>Recommended Treatment Plans</span>
+                <span style={{ fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: T.gold, fontWeight: 700 }}>Recommended Treatment Plans</span>
               </div>
               <h2 className="disp" style={{ fontSize: "clamp(32px,4vw,56px)", fontWeight: 400, lineHeight: 1.1, color: T.ink, marginBottom: 64 }}>
                 Protocols built around <em style={{ color: T.gold }}>your goals.</em>
@@ -531,14 +571,14 @@ export default function TShapePage() {
                     <div style={{ width: 48, height: 48, borderRadius: 14, background: T.goldPale, display: "grid", placeItems: "center", marginBottom: 20, fontSize: 20, color: T.gold }}>
                       {plan.icon}
                     </div>
-                    <div style={{ fontSize: 9, letterSpacing: "0.2em", textTransform: "uppercase", color: T.gold, marginBottom: 6 }}>Recommended Sessions</div>
+                    <div style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: T.gold, marginBottom: 8, fontWeight: 700 }}>Recommended Sessions</div>
                     <div className="disp" style={{ fontSize: 38, color: T.ink, lineHeight: 1, marginBottom: 4 }}>{plan.sessions}</div>
-                    <div style={{ fontSize: 10, letterSpacing: "0.1em", color: T.inkMuted, textTransform: "uppercase", marginBottom: 20 }}>Sessions</div>
+                    <div style={{ fontSize: 12, letterSpacing: "0.08em", color: T.inkMuted, textTransform: "uppercase", marginBottom: 20, fontWeight: 700 }}>Sessions</div>
                     <div style={{ height: 1, background: T.border, marginBottom: 20 }} />
-                    <h3 style={{ fontSize: 15, fontWeight: 600, color: T.ink, marginBottom: 10 }}>{plan.condition}</h3>
-                    <p style={{ fontSize: 13, lineHeight: 1.8, color: T.inkMuted, fontWeight: 300, flex: 1 }}>{plan.plan}</p>
+                    <h3 style={{ fontSize: 17, fontWeight: 700, color: T.ink, marginBottom: 10 }}>{plan.condition}</h3>
+                    <p style={{ fontSize: 15, lineHeight: 1.8, color: T.inkMuted, fontWeight: 500, flex: 1 }}>{plan.plan}</p>
                     <motion.a href="#book" whileHover={{ color: T.goldHov }}
-                      style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 24, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: T.gold, transition: "color .2s" }}>
+                      style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 24, fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", color: T.gold, transition: "color .2s", fontWeight: 700 }}>
                       Book this plan →
                     </motion.a>
                   </motion.div>
@@ -551,8 +591,8 @@ export default function TShapePage() {
                 style={{ border: "1px solid", borderRadius: 20, padding: "32px 36px", marginTop: 28, display: "flex", gap: 28, alignItems: "flex-start", flexWrap: "wrap" }}>
                 <div style={{ width: 42, height: 42, borderRadius: 12, background: T.gold, display: "grid", placeItems: "center", flexShrink: 0, fontSize: 18 }}>✦</div>
                 <div style={{ flex: 1, minWidth: 200 }}>
-                  <div style={{ fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: T.gold, marginBottom: 6 }}>Add-on — Lymphatic Drainage</div>
-                  <p style={{ fontSize: 14, lineHeight: 1.8, color: T.inkMuted, fontWeight: 300 }}>
+                  <div style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: T.gold, marginBottom: 6, fontWeight: 700 }}>Add-on — Lymphatic Drainage</div>
+                  <p style={{ fontSize: 16, lineHeight: 1.8, color: T.inkMuted, fontWeight: 500 }}>
                     A 10–15 minute Mesosphere session can be added after any body-sculpting treatment to accelerate lymphatic drainage. Keep speed between 4–7; rotate spheres toward the heart for optimal drainage.
                   </p>
                 </div>
@@ -563,7 +603,7 @@ export default function TShapePage() {
       </section>
 
       {/* ── VIDEO GALLERY ───────────────────────────────── */}
-      <section id="videos">
+            <section id="gallery">
         <motion.div animate={{ background: T.bgAlt, borderColor: T.border }} style={{ borderTop: "1px solid", borderBottom: "1px solid" }} transition={{ duration: 0.4 }}>
           <div className="pad" style={{ padding: "120px 44px", maxWidth: 1360, margin: "0 auto" }}>
             <In>
@@ -571,22 +611,34 @@ export default function TShapePage() {
                 <div>
                   <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
                     <div style={{ height: 1, width: 28, background: T.gold }} />
-                    <span style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.gold, fontWeight: 500 }}>Video Gallery</span>
+                    <span style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.gold, fontWeight: 700 }}>Gallery</span>
                   </div>
                   <h2 className="disp" style={{ fontSize: "clamp(32px,4vw,56px)", fontWeight: 400, lineHeight: 1.1, color: T.ink }}>
-                    See it in <em style={{ color: T.gold }}>action.</em>
+                    Videos and <em style={{ color: T.gold }}>categorized pictures.</em>
                   </h2>
                 </div>
-                <div style={{ display: "flex", gap: 6, alignSelf: "flex-end", paddingBottom: 6 }}>
-                  {[["en", "English"], ["es", "Español"]].map(([lang, label]) => (
-                    <motion.button key={lang} onClick={() => setVideoLang(lang)}
+                <div style={{ display: "flex", gap: 8, alignSelf: "flex-end", paddingBottom: 6, flexWrap: "wrap" }}>
+                  {[['videos', 'Videos'], ['pictures', 'Pictures']].map(([tab, label]) => (
+                    <motion.button key={tab} onClick={() => setMediaTab(tab)}
                       animate={{
-                        background: videoLang === lang ? T.gold : T.bgCard,
-                        color: videoLang === lang ? "#fff" : T.inkMid,
-                        borderColor: videoLang === lang ? T.gold : T.border,
+                        background: mediaTab === tab ? T.gold : T.bgCard,
+                        color: mediaTab === tab ? '#fff' : T.inkMid,
+                        borderColor: mediaTab === tab ? T.gold : T.border,
                       }}
                       transition={{ duration: 0.2 }}
-                      style={{ border: "1px solid", borderRadius: 50, padding: "8px 20px", cursor: "pointer", fontSize: 11, letterSpacing: "0.12em", fontWeight: 600 }}>
+                      style={{ border: "1px solid", borderRadius: 50, padding: "8px 20px", cursor: "pointer", fontSize: 11, letterSpacing: "0.12em", fontWeight: 700 }}>
+                      {label}
+                    </motion.button>
+                  ))}
+                  {mediaTab === 'videos' && [['en', 'English'], ['es', 'Espanol']].map(([lang, label]) => (
+                    <motion.button key={lang} onClick={() => setVideoLang(lang)}
+                      animate={{
+                        background: videoLang === lang ? T.ink : T.bgCard,
+                        color: videoLang === lang ? '#fff' : T.inkMid,
+                        borderColor: videoLang === lang ? T.ink : T.border,
+                      }}
+                      transition={{ duration: 0.2 }}
+                      style={{ border: "1px solid", borderRadius: 50, padding: "8px 20px", cursor: "pointer", fontSize: 11, letterSpacing: "0.12em", fontWeight: 700 }}>
                       {label}
                     </motion.button>
                   ))}
@@ -595,18 +647,71 @@ export default function TShapePage() {
             </In>
 
             <AnimatePresence mode="wait">
-              <motion.div key={videoLang}
+              <motion.div key={`${mediaTab}-${videoLang}`}
                 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.3 }}>
-                <div className="video-grid" style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
-                  gap: 16,
-                  alignItems: "start",
-                }}>
-                  {activeVideos.map((video, i) => (
-                    <VideoCard key={video.src} video={video} T={T} d={i * 0.06} />
-                  ))}
+                <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
+                  {mediaTab === 'videos'
+                    ? (
+                        <div className="video-grid" style={{
+                          display: "grid",
+                          gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
+                          gap: 16,
+                          alignItems: "start",
+                        }}>
+                          {activeVideos.map((video, i) => (
+                            <VideoCard key={video.src} video={video} T={T} d={i * 0.06} />
+                          ))}
+                        </div>
+                      )
+                    : IMAGE_GALLERY_SECTIONS.map((section, sectionIndex) => (
+                        <In key={section.id} d={sectionIndex * 0.05}>
+                          <div
+                            style={{
+                              border: `1px solid ${T.border}`,
+                              borderRadius: 26,
+                              background: T.bgCard,
+                              padding: "24px 24px 26px",
+                            }}
+                          >
+                            <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 18, flexWrap: "wrap", marginBottom: 18 }}>
+                              <div style={{ maxWidth: 760 }}>
+                                <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 10 }}>
+                                  <span style={{ fontSize: 10, color: T.gold, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700 }}>
+                                    {section.badge}
+                                  </span>
+                                  <span style={{ fontSize: 11, color: T.inkMuted }}>
+                                    {section.items.length} photos
+                                  </span>
+                                </div>
+                                <div className="disp" style={{ fontSize: "clamp(24px,3vw,34px)", color: T.ink, lineHeight: 1.1, marginBottom: 8 }}>
+                                  {section.title}
+                                </div>
+                                <p style={{ fontSize: 14, lineHeight: 1.8, color: T.inkMuted, fontWeight: 300 }}>
+                                  {section.description}
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="video-grid" style={{
+                              display: "grid",
+                              gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
+                              gap: 16,
+                              alignItems: "start",
+                            }}>
+                              {section.items.map((item, itemIndex) => (
+                                <PhotoCard
+                                  key={item.src}
+                                  item={{ ...item, category: section.badge }}
+                                  T={T}
+                                  d={itemIndex * 0.03}
+                                  onOpen={setSelectedImage}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        </In>
+                      ))}
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -632,7 +737,7 @@ export default function TShapePage() {
                 </p>
                 {[
                   { l: "Phone",   v: "(818) 332-2233",                                    h: "tel:8183322233" },
-                  { l: "Email",   v: "kbgoldcaregs@gmail.com",                            h: "mailto:kbgoldcaregs@gmail.com" },
+                  { l: "Email",   v: "goldcaregs@gmail.com",                               h: "mailto:goldcaregs@gmail.com" },
                   { l: "Address", v: "800 S Central Ave, Suite 308 · Glendale, CA 91204", h: null },
                   { l: "Hours",   v: "Mon–Fri · 9:00 AM – 5:00 PM",                       h: null },
                 ].map(({ l, v, h }) => (
@@ -664,7 +769,7 @@ export default function TShapePage() {
                       style={{ background: T.gold, color: "#fff", padding: "16px", borderRadius: 50, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 700, textAlign: "center" }}>
                       Call (818) 332-2233
                     </motion.a>
-                    <motion.a href="mailto:kbgoldcaregs@gmail.com"
+                    <motion.a href="mailto:goldcaregs@gmail.com"
                       style={{ border: `1px solid ${T.border}`, color: T.inkMuted, padding: "16px", borderRadius: 50, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 500, textAlign: "center", transition: "all .2s" }}
                       onMouseEnter={e => { e.currentTarget.style.borderColor = T.gold; e.currentTarget.style.color = T.gold; }}
                       onMouseLeave={e => { e.currentTarget.style.borderColor = T.border; e.currentTarget.style.color = T.inkMuted; }}>
@@ -685,6 +790,82 @@ export default function TShapePage() {
       </section>
 
       {/* ── FOOTER ──────────────────────────────────────── */}
+      <AnimatePresence>
+        {selectedImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setSelectedImage(null)}
+            style={{
+              position: "fixed",
+              inset: 0,
+              zIndex: 160,
+              background: "rgba(0, 0, 0, 0.82)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: 24,
+            }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.24 }}
+              onClick={(event) => event.stopPropagation()}
+              style={{
+                width: "min(1100px, 100%)",
+                maxHeight: "90vh",
+                border: `1px solid ${T.border}`,
+                borderRadius: 24,
+                overflow: "hidden",
+                background: T.bgCard,
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 18px", borderBottom: `1px solid ${T.border}` }}>
+                <div>
+                  {selectedImage.category && (
+                    <div style={{ fontSize: 10, color: T.gold, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, marginBottom: 6 }}>
+                      {selectedImage.category}
+                    </div>
+                  )}
+                  <div style={{ fontSize: 13, fontWeight: 700, color: T.ink }}>{selectedImage.label}</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedImage(null)}
+                  style={{
+                    border: `1px solid ${T.border}`,
+                    borderRadius: 999,
+                    background: T.bg,
+                    color: T.ink,
+                    padding: "8px 14px",
+                    cursor: "pointer",
+                    fontSize: 11,
+                    letterSpacing: "0.12em",
+                    textTransform: "uppercase",
+                    fontWeight: 700,
+                  }}
+                >
+                  Close
+                </button>
+              </div>
+              <div style={{ position: "relative", width: "100%", height: "min(78vh, 900px)", background: "#000" }}>
+                <Image
+                  src={selectedImage.src}
+                  alt={selectedImage.label}
+                  fill
+                  sizes="100vw"
+                  style={{ objectFit: "contain" }}
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <GoldCareFooter
         theme={theme}
         navLinks={TSHAPE_NAV}

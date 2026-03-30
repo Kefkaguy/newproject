@@ -9,19 +9,19 @@ import { FaMoon } from "react-icons/fa";
 export const THEMES = {
   light: {
     bg:          "#F5EDD6",
-    bgAlt:       "#EDE3C8",
-    bgCard:      "#FAF5E9",
+    bgAlt:       "#E7D8B7",
+    bgCard:      "#F1E2C0",
     bgInvert:    "#1C1812",
-    surface:     "#FFFCF4",
-    border:      "#D9CDB0",
-    borderSub:   "#E8DFC8",
-    ink:         "#080604",
-    inkMid:      "#18120B",
-    inkMuted:    "#2A2218",
+    surface:     "#F6EACD",
+    border:      "#CEBD98",
+    borderSub:   "#DDCFB0",
+    ink:         "#090603",
+    inkMid:      "#120D08",
+    inkMuted:    "#1E1710",
     gold:        "#A87C20",
     goldHov:     "#C49535",
     goldPale:    "#F0E0B0",
-    navBg:       "rgba(245,237,214,0.92)",
+    navBg:       "rgba(232,216,183,0.98)",
     invertInk:   "#F5EDD6",
     invertMuted: "#A09070",
   },
@@ -39,7 +39,7 @@ export const THEMES = {
     gold:        "#C4982A",
     goldHov:     "#E0B84A",
     goldPale:    "#2A2210",
-    navBg:       "rgba(12,11,9,0.92)",
+    navBg:       "rgba(12,11,9,0.98)",
     invertInk:   "#1C1812",
     invertMuted: "#6B5C42",
   },
@@ -78,7 +78,20 @@ export function MoonIcon() {
 }
 
 // ─── NAV ──────────────────────────────────────────────────────────────────────
-export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, backLink }) {
+export function GoldCareNav({
+  theme,
+  onToggleTheme,
+  navLinks,
+  logoTitle = "Gold Care",
+  logoSubtitle,
+  logoLetter = "G",
+  hideLogoBadge = false,
+  backLink,
+  brandTickerText,
+  hideThemeButton = false,
+  hidePhoneButton = false,
+  hideLogo = false,
+}) {
   const [navOpen, setNavOpen] = useState(false);
   const [viewportWidth, setViewportWidth] = useState(1280);
   const T = THEMES[theme];
@@ -103,12 +116,15 @@ export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, back
   const navHeight = isMobileNav ? 58 : 66;
   const navPaddingX = isCompactNav ? 14 : isMobileNav ? 18 : isTabletNav ? 24 : 40;
   const navGap = isCompactNav ? 8 : 10;
-  const showDesktopLinks = !isTabletNav;
+  const showDesktopLinks = !isTabletNav && !brandTickerText;
   const showHamburger = isTabletNav;
   const showBackButton = !!backLink && !isMobileNav;
-  const showPhoneButton = !isTabletNav;
+  const showPhoneButton = !isTabletNav && !hidePhoneButton;
   const showThemeLabel = !isCompactNav;
   const showLogoSubtitle = !isCompactNav;
+  const showThemeButton = !hideThemeButton;
+  const showLogo = !hideLogo || isTabletNav;
+  const useFullHeaderTicker = !!brandTickerText && hideLogo && hidePhoneButton && hideThemeButton;
 
   return (
     <motion.nav
@@ -116,37 +132,69 @@ export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, back
       transition={{ duration: 0.4 }}
       style={{ position: "fixed", top: 0, insetInline: 0, zIndex: 100, borderBottom: "1px solid", backdropFilter: "blur(20px)" }}
     >
-      <div style={{ maxWidth: 1360, margin: "0 auto", padding: `0 ${navPaddingX}px`, height: navHeight, display: "flex", alignItems: "center", justifyContent: "space-between", gap: navGap }}>
+      <div style={{ maxWidth: useFullHeaderTicker ? "none" : 1360, width: "100%", margin: "0 auto", padding: `0 ${navPaddingX}px`, height: navHeight, display: "flex", alignItems: "center", justifyContent: useFullHeaderTicker ? "center" : "space-between", gap: navGap }}>
 
         {/* ── Logo ── */}
+        {showLogo && !useFullHeaderTicker && (
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: isCompactNav ? 10 : 14, textDecoration: "none", minWidth: 0, flexShrink: 1 }}>
-          <div style={{ width: isCompactNav ? 38 : 44, height: isCompactNav ? 38 : 44, borderRadius: isCompactNav ? 10 : 12, background: T.gold, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-            <span className="disp" style={{ color: "#fff", fontSize: isCompactNav ? 19 : 22, fontWeight: 500, lineHeight: 1 }}>G</span>
-          </div>
-          <div style={{ width: 1, height: isCompactNav ? 26 : 32, background: T.border, margin: "0 2px", flexShrink: 0 }} />
-          <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
-            <div className="disp" style={{ fontSize: isCompactNav ? 15 : 16, letterSpacing: "0.01em", color: T.ink, whiteSpace: "nowrap" }}>Gold Care</div>
+          {!hideLogoBadge && (
+            <>
+              <div style={{ width: isCompactNav ? 38 : 44, height: isCompactNav ? 38 : 44, borderRadius: isCompactNav ? 10 : 12, background: T.gold, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <span className="disp" style={{ color: "#fff", fontSize: isCompactNav ? 19 : 22, fontWeight: 500, lineHeight: 1 }}>{logoLetter}</span>
+              </div>
+              <div style={{ width: 1, height: isCompactNav ? 26 : 32, background: T.border, margin: "0 2px", flexShrink: 0 }} />
+            </>
+          )}
+          <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0, overflow: "hidden" }}>
+            <div className="disp" style={{ fontSize: isCompactNav ? 15 : 16, letterSpacing: "0.01em", color: T.ink, whiteSpace: "nowrap", fontWeight: 700 }}>{logoTitle}</div>
             {showLogoSubtitle && (
-              <div style={{ fontSize: 10, letterSpacing: "0.18em", color: T.inkMuted, textTransform: "uppercase", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{logoSubtitle}</div>
+              <div style={{ fontSize: 10, letterSpacing: "0.18em", color: T.inkMuted, textTransform: "uppercase", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", fontWeight: 700 }}>{logoSubtitle}</div>
             )}
           </div>
         </Link>
+        )}
 
-        {/* ── Desktop links ── */}
-        <div className="nav-desk" style={{ alignItems: "center", gap: 36, display: showDesktopLinks ? "flex" : "none" }}>
-          {navLinks.map(n => (
-            <a key={n} href={`#${n.toLowerCase()}`}
-              style={{ fontSize: 13, letterSpacing: "0.14em", fontWeight: "500", textTransform: "uppercase", color: T.inkMid, transition: "color .2s" }}
-              onMouseEnter={e => e.currentTarget.style.color = T.gold}
-              onMouseLeave={e => e.currentTarget.style.color = T.inkMid}
-            >{n}</a>
-          ))}
-        </div>
+        {brandTickerText ? (
+          <div style={{ flex: useFullHeaderTicker ? "0 1 100%" : "1 1 auto", width: useFullHeaderTicker ? "100%" : "auto", minWidth: 0, overflow: "hidden", display: "block", marginLeft: useFullHeaderTicker ? 0 : 8, marginRight: useFullHeaderTicker ? 0 : 8 }}>
+            <motion.div
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{ duration: 20, ease: "linear", repeat: Infinity }}
+              style={{ display: "flex", width: "max-content", alignItems: "center" }}
+            >
+              {Array.from({ length: useFullHeaderTicker ? 14 : 8 }).map((_, index) => (
+                <span
+                  key={index}
+                  style={{
+                    fontSize: isMobileNav ? 10 : 12,
+                    letterSpacing: isMobileNav ? "0.18em" : "0.22em",
+                    color: T.inkMid,
+                    textTransform: "uppercase",
+                    fontWeight: 700,
+                    whiteSpace: "nowrap",
+                    marginRight: isMobileNav ? 20 : 28,
+                  }}
+                >
+                  {brandTickerText}
+                </span>
+              ))}
+            </motion.div>
+          </div>
+        ) : (
+          <div className="nav-desk" style={{ alignItems: "center", gap: 36, display: showDesktopLinks ? "flex" : "none" }}>
+            {navLinks.map(n => (
+              <a key={n} href={`#${n.toLowerCase()}`}
+                style={{ fontSize: 13, letterSpacing: "0.14em", fontWeight: 700, textTransform: "uppercase", color: T.inkMid }}
+              >{n}</a>
+            ))}
+          </div>
+        )}
 
         {/* ── Right actions ── */}
+        {!useFullHeaderTicker && (
         <div style={{ display: "flex", alignItems: "center", gap: navGap, flexShrink: 0 }}>
 
           {/* Theme toggle */}
+          {showThemeButton && (
           <motion.button
             onClick={onToggleTheme}
             whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.94 }}
@@ -165,6 +213,7 @@ export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, back
               </span>
             )}
           </motion.button>
+          )}
 
           {/* Optional back link (T-Shape page) */}
           {showBackButton && (
@@ -173,9 +222,7 @@ export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, back
               whileHover={{ scale: 1.04 }}
               animate={{ borderColor: T.border, color: T.inkMid }}
               transition={{ duration: 0.35 }}
-              style={{ border: "1px solid", padding: isTabletNav ? "9px 14px" : "9px 18px", borderRadius: 40, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 500, display: "flex", alignItems: "center", gap: 6, transition: "border-color .2s, color .2s" }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = T.gold; e.currentTarget.style.color = T.gold; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = T.border; e.currentTarget.style.color = T.inkMid; }}
+              style={{ border: "1px solid", padding: isTabletNav ? "9px 14px" : "9px 18px", borderRadius: 40, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 700, display: "flex", alignItems: "center", gap: 6 }}
             >
               {backLink.label}
             </motion.a>
@@ -219,6 +266,7 @@ export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, back
           </button>
         )}
         </div>
+        )}
       </div>
 
       <AnimatePresence>
@@ -240,7 +288,7 @@ export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, back
           >
             {navLinks.map(n => (
               <a key={n} href={`#${n.toLowerCase()}`} onClick={closeNav}
-                style={{ fontSize: 13, letterSpacing: "0.13em", textTransform: "uppercase", color: T.inkMid }}
+                style={{ fontSize: 13, letterSpacing: "0.13em", textTransform: "uppercase", color: T.inkMid, fontWeight: 700 }}
               >{n}</a>
             ))}
             <a href="tel:8183322233" onClick={closeNav}
@@ -250,13 +298,13 @@ export function GoldCareNav({ theme, onToggleTheme, navLinks, logoSubtitle, back
                 onToggleTheme();
                 closeNav();
               }}
-              style={{ background: "none", border: "none", padding: 0, color: T.inkMuted, fontSize: 13, letterSpacing: "0.13em", textTransform: "uppercase", textAlign: "left", cursor: "pointer" }}
+              style={{ background: "none", border: "none", padding: 0, color: T.inkMuted, fontSize: 13, letterSpacing: "0.13em", textTransform: "uppercase", textAlign: "left", cursor: "pointer", fontWeight: 700 }}
             >
               {theme === "light" ? "Dark Mode" : "Light Mode"}
             </button>
             {backLink && (
               <Link href={backLink.href} onClick={closeNav}
-                style={{ fontSize: 13, letterSpacing: "0.13em", textTransform: "uppercase", color: T.inkMuted }}>
+                style={{ fontSize: 13, letterSpacing: "0.13em", textTransform: "uppercase", color: T.inkMuted, fontWeight: 700 }}>
                 {backLink.label}
               </Link>
             )}
@@ -281,14 +329,12 @@ export function GoldCareFooter({ theme, navLinks, tagline }) {
         className="footer-row"
         style={{ maxWidth: 1360, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 14 }}
       >
-        <div className="disp" style={{ fontSize: 14, color: T.gold }}>{tagline}</div>
+        <div className="disp" style={{ fontSize: 14, color: T.gold, fontWeight: 700 }}>{tagline}</div>
 
         <div style={{ display: "flex", gap: 28, flexWrap: "wrap" }}>
           {navLinks.map(n => (
             <a key={n} href={`#${n.toLowerCase()}`}
-              style={{ fontSize: 9, letterSpacing: "0.2em", textTransform: "uppercase", color: T.inkMuted, transition: "color .2s" }}
-              onMouseEnter={e => e.currentTarget.style.color = T.gold}
-              onMouseLeave={e => e.currentTarget.style.color = T.inkMuted}
+              style={{ fontSize: 9, letterSpacing: "0.2em", textTransform: "uppercase", color: T.inkMuted, fontWeight: 700 }}
             >{n}</a>
           ))}
         </div>
