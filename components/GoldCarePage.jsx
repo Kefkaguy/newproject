@@ -46,7 +46,7 @@ const SERVICES = [
     desc: "In-house lab, imaging, and cardiac testing for fast, accurate results.",
     items: [
       { label: "EKG Testing",                detail: "Monitor heart rhythm and detect cardiac abnormalities with quick, non-invasive testing" },
-      { label: "Blood/Urine collection",           detail: "FOr patient convinience urine and blood specimens are collected on site." },
+      { label: "Blood/Urine collection",           detail: "For patient convinience urine and blood specimens are collected on site." },
       { label: "In-house ultrasound",        detail: "Diagnostic ultrasound imaging on-site" },
       { label: "And more",                  detail: "Additional diagnostic services are available" },
     ],
