@@ -48,7 +48,6 @@ const SERVICES = [
       { label: "EKG Testing",                detail: "Monitor heart rhythm and detect cardiac abnormalities with quick, non-invasive testing" },
       { label: "Blood/Urine collection",           detail: "FOr patient convinience urine and blood specimens are collected on site." },
       { label: "In-house ultrasound",        detail: "Diagnostic ultrasound imaging on-site" },
-      { label: "Vital scan & screening",     detail: "Full biometric assessment including BMI, BP, and more" },
       { label: "And more",                  detail: "Additional diagnostic services are available" },
     ],
   },
