@@ -46,8 +46,8 @@ const SERVICES = [
     desc: "In-house lab, imaging, and cardiac testing for fast, accurate results.",
     items: [
       { label: "EKG Testing",                detail: "Monitor heart rhythm and detect cardiac abnormalities with quick, non-invasive testing" },
-      { label: "Blood collection",           detail: "On-site laboratory for comprehensive blood panels" },
-      { label: "Urine specimen collection",  detail: "In-house urinalysis and culture services" },
+      { label: "Blood/Urine collection",           detail: "FOr patient convinience urine and blood specimens are collected on site." },
+      { label: "",  detail: "In-house urinalysis and culture services" },
       { label: "In-house ultrasound",        detail: "Diagnostic ultrasound imaging on-site" },
       { label: "Vital scan & screening",     detail: "Full biometric assessment including BMI, BP, and more" },
       { label: "And more",                  detail: "Additional diagnostic services are available" },
@@ -86,7 +86,6 @@ const SERVICES = [
       { label: "Intra-articular injections",    detail: "Joint injections to reduce inflammation and restore mobility" },
       { label: "Pain trigger point injections", detail: "Precise injections to release painful muscle knots" },
       { label: "Radiofrequency ablation",       detail: "Minimally invasive nerve ablation for lasting pain relief" },
-      { label: "TMJ management",               detail: "Diagnosis and treatment of temporomandibular joint disorders" },
       { label: "And more",                    detail: "A wide variety of pain management services are available" },
     ],
   },
