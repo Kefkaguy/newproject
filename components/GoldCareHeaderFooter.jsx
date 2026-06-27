@@ -77,6 +77,20 @@ export function MoonIcon() {
   );
 }
 
+function getNavItem(item) {
+  if (typeof item === "string") {
+    return {
+      label: item,
+      href: `#${item.toLowerCase()}`,
+    };
+  }
+
+  return {
+    label: item.label,
+    href: item.href ?? `#${item.label.toLowerCase()}`,
+  };
+}
+
 // ─── NAV ──────────────────────────────────────────────────────────────────────
 export function GoldCareNav({
   theme,
@@ -181,11 +195,14 @@ export function GoldCareNav({
           </div>
         ) : (
           <div className="nav-desk" style={{ alignItems: "center", gap: 36, display: showDesktopLinks ? "flex" : "none" }}>
-            {navLinks.map(n => (
-              <a key={n} href={`#${n.toLowerCase()}`}
+            {navLinks.map(item => {
+              const n = getNavItem(item);
+              return (
+              <a key={n.label} href={n.href}
                 style={{ fontSize: 13, letterSpacing: "0.14em", fontWeight: 700, textTransform: "uppercase", color: T.inkMid }}
-              >{n}</a>
-            ))}
+              >{n.label}</a>
+              );
+            })}
           </div>
         )}
 
@@ -286,11 +303,14 @@ export function GoldCareNav({
               gap: 18
             }}
           >
-            {navLinks.map(n => (
-              <a key={n} href={`#${n.toLowerCase()}`} onClick={closeNav}
+            {navLinks.map(item => {
+              const n = getNavItem(item);
+              return (
+              <a key={n.label} href={n.href} onClick={closeNav}
                 style={{ fontSize: 13, letterSpacing: "0.13em", textTransform: "uppercase", color: T.inkMid, fontWeight: 700 }}
-              >{n}</a>
-            ))}
+              >{n.label}</a>
+              );
+            })}
             <a href="tel:8183322233" onClick={closeNav}
               style={{ color: T.gold, fontWeight: 700 }}>(818) 332-2233</a>
             <button
@@ -332,11 +352,14 @@ export function GoldCareFooter({ theme, navLinks, tagline }) {
         <div className="disp" style={{ fontSize: 14, color: T.gold, fontWeight: 700 }}>{tagline}</div>
 
         <div style={{ display: "flex", gap: 28, flexWrap: "wrap" }}>
-          {navLinks.map(n => (
-            <a key={n} href={`#${n.toLowerCase()}`}
+          {navLinks.map(item => {
+            const n = getNavItem(item);
+            return (
+            <a key={n.label} href={n.href}
               style={{ fontSize: 9, letterSpacing: "0.2em", textTransform: "uppercase", color: T.inkMuted, fontWeight: 700 }}
-            >{n}</a>
-          ))}
+            >{n.label}</a>
+            );
+          })}
         </div>
 
         <div style={{ fontSize: 10, color: T.inkMuted }}>© 2026 Gold Care Golden State Medical</div>

@@ -31,7 +31,14 @@ function In({ children, d = 0, y = 28, x = 0 }) {
 }
 
 // ─── DATA ─────────────────────────────────────────────────────────────────────
-const TSHAPE_NAV = ["Technology", "Treatments", "Gallery", "Consultation", "Book"];
+const TSHAPE_NAV = [
+  { label: "Technology", href: "#technology" },
+  { label: "Treatments", href: "#treatments" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Consultation", href: "#consultation" },
+  { label: "Aftercare", href: "/t-shape-aftercare" },
+  { label: "Book", href: "#book" },
+];
 
 const TECHNOLOGIES = [
   { id: "01", name: "Low-Level Laser Therapy",    short: "LLLT",   icon: "◈", desc: "Sculpts and improves metabolism. Inserted in all handpieces for targeted fat reduction and tissue remodeling." },
@@ -349,7 +356,7 @@ export default function TShapePage() {
               </motion.a>
               {/* ── GALLERY BUTTON (new) ── */}
               <motion.a
-                href="#gallery"
+                href="/t-shape-aftercare"
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 style={{
@@ -369,16 +376,11 @@ export default function TShapePage() {
                 onMouseEnter={e => { e.currentTarget.style.background = T.gold; e.currentTarget.style.color = "#fff"; }}
                 onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = T.gold; }}
               >
-                {/* Film-strip icon */}
                 <svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0 }}>
-                  <rect x="1" y="2" width="12" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.1" />
-                  <rect x="1" y="4.5" width="2" height="2" rx="0.4" fill="currentColor" opacity="0.6" />
-                  <rect x="1" y="7.5" width="2" height="2" rx="0.4" fill="currentColor" opacity="0.6" />
-                  <rect x="11" y="4.5" width="2" height="2" rx="0.4" fill="currentColor" opacity="0.6" />
-                  <rect x="11" y="7.5" width="2" height="2" rx="0.4" fill="currentColor" opacity="0.6" />
-                  <polygon points="5.5,4.8 9,7 5.5,9.2" fill="currentColor" opacity="0.75" />
+                  <path d="M3 1.8h8v10.4H3z" stroke="currentColor" strokeWidth="1.1" />
+                  <path d="M4.8 4.2h4.4M4.8 7h4.4M4.8 9.8h2.8" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
                 </svg>
-                View Gallery
+                Aftercare
               </motion.a>
             </div>
           </motion.div>
